@@ -76,10 +76,12 @@ export default async function HomePage() {
                     {featured ? `${discountPercent(featured)}% OFF` : "45% OFF"}
                   </strong>
                 </p>
-                <div className="coupon-box">
-                  🎟️ Com o cupom <strong>{featured?.couponCode ?? "CABENI10"}</strong>:{" "}
-                  <strong>{formatBRL(featured?.couponPriceCents ?? 29691)}</strong>
-                </div>
+                {!featured || (featured.couponCode && featured.couponPriceCents && featured.couponPriceCents < featured.priceCents) ? (
+                  <div className="coupon-box">
+                    🎟️ Com o cupom <strong>{featured?.couponCode ?? "CABENI10"}</strong>:{" "}
+                    <strong>{formatBRL(featured?.couponPriceCents ?? 29691)}</strong>
+                  </div>
+                ) : null}
                 <p style={{ margin: "10px 2px 0" }}>
                   👉 {featured ? `cabeni.vercel.app/o/${featured.slug}` : "cabeni.vercel.app/o/air-fryer-5l"}
                 </p>

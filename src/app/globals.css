@@ -228,5 +228,10 @@ html, body { overflow-x: hidden; }
   .hero { grid-template-columns: 1fr; }
   .grid, .grid.two, .steps, .feature-grid, .vs { grid-template-columns: 1fr; }
   .phone { width: 100%; }
-  h1 { font-size: 40px; }
+  h1 { font-size: clamp(32px, 10vw, 40px); }
+  /* Tabelas do painel (fila, cupons, mensagens, resultados): rolam dentro
+     do card em vez de espremer as colunas ou estourar a tela */
+  .card:has(> .table) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table { min-width: 540px; }
+  .table th, .table td { padding: 11px 8px; }
 }
