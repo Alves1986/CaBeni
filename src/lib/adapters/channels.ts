@@ -3,6 +3,13 @@ import { buildCopy } from "../offer-utils";
 import { getSettings } from "../repository";
 import type { ChannelKind, Offer } from "../types";
 
+export function configuredChannels(): ChannelKind[] {
+  const channels: ChannelKind[] = [];
+  if (env.waAkgBaseUrl && env.waAkgApiKey && env.waAkgSessionId && env.waAkgGroupId) channels.push("whatsapp");
+  if (env.telegramBotToken && env.telegramChannelId) channels.push("telegram");
+  return channels;
+}
+
 export function shortUrlFor(offer: Offer, channel: ChannelKind): string {
   return `${env.appUrl}/o/${offer.slug}?c=${channel}`;
 }

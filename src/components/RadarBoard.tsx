@@ -50,8 +50,9 @@ function CardActions({ offer }: { offer: Offer }) {
     setBusy(action);
     setMessage("");
     try {
-      await postJson(`/api/offers/${offer.id}`, { action });
-      setMessage(action === "schedule" ? "Agendada para WhatsApp e Telegram." : "Feito.");
+      const data = await postJson(`/api/offers/${offer.id}`, { action });
+      const names = ((data.channels ?? []) as string[]).map((c) => (c === "whatsapp" ? "WhatsApp" : "Telegram"));
+      setMessage(action === "schedule" ? `Agendada para ${names.join(" e ")}.` : "Feito.");
       router.refresh();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : String(error));

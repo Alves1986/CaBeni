@@ -23,8 +23,9 @@ export function OfferActions({ offerId }: { offerId: string }) {
     setBusy(action);
     setMessage("");
     try {
-      await postJson(`/api/offers/${offerId}`, { action });
-      setMessage(action === "schedule" ? "Agendada para WhatsApp e Telegram." : "Feito.");
+      const data = await postJson(`/api/offers/${offerId}`, { action });
+      const names = ((data.channels ?? []) as string[]).map((c) => (c === "whatsapp" ? "WhatsApp" : "Telegram"));
+      setMessage(action === "schedule" ? `Agendada para ${names.join(" e ")}.` : "Feito.");
       router.refresh();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : String(error));
