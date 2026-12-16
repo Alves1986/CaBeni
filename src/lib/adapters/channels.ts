@@ -22,21 +22,42 @@ export async function sendTelegram(offer: Offer): Promise<void> {
 }
 
 export async function sendWhatsApp(offer: Offer): Promise<void> {
-  if (!env.waAkgBaseUrl || !env.waAkgSessionId || !env.waAkgGroupId) {
+  if (!env.waAkgBaseUrl || !env.waAkgApiKey || !env.waAkgSessionId || !env.waAkgGroupId) {
     throw new Error("WhatsApp via WA-AKG não configurado");
   }
-  const response = await fetch(`${env.waAkgBaseUrl}${env.waAkgSendPath}`, {
+  const base = env.waAkgBaseUrl.replace(/\/$/, "");
+  const jid = encodeURIComponent(env.waAkgGroupId);
+  const text = buildCopy(offer, shortUrlFor(offer, "whatsapp"));
+  const headers = { "x-api-key": env.waAkgApiKey };
+
+  // Contrato real do WA-AKG: foto vai por multipart em /media com caption;
+  // sem foto (ou se a foto falhar ao baixar), cai para texto em /send.
+  if (offer.imageUrl) {
+    try {
+      const imageResponse = await fetch(offer.imageUrl);
+      if (!imageResponse.ok) throw new Error(`foto respondeu ${imageResponse.status}`);
+      const blob = await imageResponse.blob();
+      const form = new FormData();
+      form.append("file", blob, "oferta.jpg");
+      form.append("type", "image");
+      form.append("caption", text);
+      const response = await fetch(`${base}/api/messages/${env.waAkgSessionId}/${jid}/media`, {
+        method: "POST",
+        headers,
+        body: form,
+      });
+      if (!response.ok) throw new Error(`WA-AKG respondeu ${response.status}: ${await response.text()}`);
+      return;
+    } catch (error) {
+      if (error instanceof Error && error.message.startsWith("WA-AKG respondeu")) throw error;
+      // segue para o envio em texto abaixo
+    }
+  }
+
+  const response = await fetch(`${base}/api/messages/${env.waAkgSessionId}/${jid}/send`, {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(env.waAkgApiKey ? { Authorization: `Bearer ${env.waAkgApiKey}` } : {}),
-    },
-    body: JSON.stringify({
-      sessionId: env.waAkgSessionId,
-      to: env.waAkgGroupId,
-      text: buildCopy(offer, shortUrlFor(offer, "whatsapp")),
-      imageUrl: offer.imageUrl,
-    }),
+    headers: { ...headers, "Content-Type": "application/json" },
+    body: JSON.stringify({ message: text }),
   });
   if (!response.ok) throw new Error(`WA-AKG respondeu ${response.status}: ${await response.text()}`);
 }
