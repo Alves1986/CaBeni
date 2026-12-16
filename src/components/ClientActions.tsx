@@ -138,11 +138,12 @@ export function NewOfferForm() {
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true); setMessage(""); setError("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     try {
       await postJson("/api/offers", Object.fromEntries(form.entries()));
       setMessage("Oferta salva e aprovada. Agora é só agendar no Radar ou na tela Hoje.");
-      event.currentTarget.reset();
+      formElement.reset();
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
@@ -208,7 +209,8 @@ export function LoginForm() {
   const [error, setError] = useState("");
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     try {
       await postJson("/api/auth/login", { password: form.get("password") });
       router.push("/admin");
@@ -238,7 +240,8 @@ export function SettingsForm({ initial }: { initial: Record<string, unknown> }) 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true); setMessage("");
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const split = (name: string) => String(form.get(name) ?? "").split(",").map((item) => item.trim()).filter(Boolean);
     try {
       await postJson("/api/settings", {
@@ -314,11 +317,12 @@ export function CouponForm() {
   const [message, setMessage] = useState("");
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     try {
       await postJson("/api/coupons", Object.fromEntries(form.entries()));
       setMessage("Cupom salvo. O radar aplica sozinho quando a oferta se encaixa.");
-      event.currentTarget.reset();
+      formElement.reset();
       router.refresh();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : String(error));
@@ -359,11 +363,12 @@ export function MessageForm() {
   const [message, setMessage] = useState("");
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     try {
       await postJson("/api/messages", Object.fromEntries(form.entries()));
       setMessage("Mensagem programada. Ela sai pela fila no horário marcado.");
-      event.currentTarget.reset();
+      formElement.reset();
       router.refresh();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : String(error));
