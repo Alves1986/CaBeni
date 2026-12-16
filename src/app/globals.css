@@ -291,3 +291,8 @@ h3 { font-size: 17px; line-height: 1.3; }
 @media (max-width: 420px) {
   .grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* Imagens de produto: inteiras, claras, sem corte */
+.offer-image { height: 196px; background: #fff; }
+.offer-image img { object-fit: contain !important; padding: 10px; background: #fff; }
+@media (max-width: 860px) { .offer-image { height: 132px; } }
