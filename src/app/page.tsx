@@ -17,6 +17,10 @@ export default async function HomePage() {
     ? Math.round(offers.reduce((sum, offer) => sum + discountPercent(offer), 0) / offers.length)
     : 0;
   const hasEntry = Boolean(env.whatsappGroupUrl || env.telegramChannelUrl);
+  const totalClicks = clicks.length + entryClicks;
+  // Sem operação ainda, número zerado na vitrine só enfraquece a página:
+  // a faixa de números só aparece quando houver algo real para mostrar.
+  const hasStats = offers.length > 0 || publishedCount > 0 || totalClicks > 0;
 
   return (
     <main>
@@ -72,12 +76,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="stats">
-        <div className="card stat"><strong>{offers.length}</strong><span className="muted">ofertas selecionadas agora</span></div>
-        <div className="card stat"><strong>{avgDiscount}%</strong><span className="muted">desconto médio da seleção</span></div>
-        <div className="card stat"><strong>{publishedCount}</strong><span className="muted">ofertas já enviadas aos canais</span></div>
-        <div className="card stat"><strong>{clicks.length + entryClicks}</strong><span className="muted">cliques de quem já aproveita</span></div>
-      </section>
+      {hasStats ? (
+        <section className="stats">
+          <div className="card stat"><strong>{offers.length}</strong><span className="muted">ofertas selecionadas agora</span></div>
+          <div className="card stat"><strong>{avgDiscount}%</strong><span className="muted">desconto médio da seleção</span></div>
+          <div className="card stat"><strong>{publishedCount}</strong><span className="muted">ofertas já enviadas aos canais</span></div>
+          <div className="card stat"><strong>{totalClicks}</strong><span className="muted">cliques de quem já aproveita</span></div>
+        </section>
+      ) : null}
 
       <section className="section" id="como-funciona">
         <p className="eyebrow">Como funciona</p>
@@ -97,7 +103,9 @@ export default async function HomePage() {
           {offers.map((offer) => <OfferCard key={offer.id} offer={offer} />)}
         </div>
         {offers.length === 0 ? (
-          <div className="notice">A curadoria de hoje ainda não saiu. Entra no grupo que você recebe assim que publicar.</div>
+          <div className="notice">{hasEntry
+            ? "A curadoria de hoje ainda não saiu. Entra no grupo que você recebe assim que publicar."
+            : "A primeira curadoria está sendo preparada. O grupo abre em breve, com as primeiras ofertas conferidas."}</div>
         ) : null}
         {hasEntry ? (
           <div className="actions"><a className="button" href="/entrar?origem=site-ofertas">Quero receber no WhatsApp</a></div>
