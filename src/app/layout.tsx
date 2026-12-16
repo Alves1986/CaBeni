@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { env } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "CaBeni — achadinhos garimpados para você",
@@ -19,7 +20,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav className="nav">
               <Link href="/loja">Loja</Link>
-              <Link href="/entrar?origem=site">WhatsApp</Link>
+              {env.whatsappGroupUrl || env.telegramChannelUrl ? (
+                <Link href="/entrar?origem=site">WhatsApp</Link>
+              ) : null}
               <Link href="/admin">Gestão</Link>
             </nav>
           </header>
