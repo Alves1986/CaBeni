@@ -55,7 +55,7 @@ export default async function HomePage() {
         <div className="phone" aria-label="Como a oferta chega no grupo">
           <div className="phone-screen">
             <div className="phone-head">
-              <span className="phone-avatar">C</span>
+              <img className="phone-avatar" src="/icon.png" alt="" />
               <span>CaBeni Achadinhos<small>grupo de ofertas · só admins postam</small></span>
             </div>
             <div className="phone-body">

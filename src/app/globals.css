@@ -235,3 +235,4 @@ html, body { overflow-x: hidden; }
   .table { min-width: 540px; }
   .table th, .table td { padding: 11px 8px; }
 }
+img.logo-mark, img.phone-avatar { object-fit: cover; padding: 0; }

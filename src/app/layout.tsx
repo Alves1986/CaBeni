@@ -14,7 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="shell">
           <header className="topbar">
             <Link className="logo" href="/">
-              <span className="logo-mark">C</span>
+              <img className="logo-mark" src="/icon.svg" alt="CaBeni" />
               <span>CaBeni<small>achadinhos do Anderson</small></span>
             </Link>
             <nav className="nav">
