@@ -26,12 +26,15 @@ export default async function HomePage() {
     <main>
       <section className="hero">
         <div>
-          <p className="eyebrow">Garimpo diário · Shopee e Mercado Livre</p>
-          <h1>Oferta boa, conferida, direto no seu WhatsApp.</h1>
+          <p className="eyebrow">automação de ofertas · WhatsApp e Telegram</p>
+          <h1>
+            Ofertas boas chegando no seu grupo <span className="accent">o dia inteiro.</span>
+            <br />Sem você procurar nada.
+          </h1>
           <p className="lead">
-            O CaBeni garimpa o dia inteiro, confere desconto e cupom, e só manda
-            para o grupo o que realmente vale a pena — com o preço final já calculado.
-            Sem spam, sem link quebrado, sem você perder tempo procurando.
+            O CaBeni garimpa a Shopee e o Mercado Livre, confere o cupom e calcula
+            o preço final, monta a mensagem com a marca do canal e entrega no grupo
+            no ritmo certo — espaçado, sem repetir e sem spam.
           </p>
           <div className="actions">
             {hasEntry ? (
@@ -39,40 +42,52 @@ export default async function HomePage() {
             ) : (
               <a className="button" href="#ofertas">Ver ofertas de hoje</a>
             )}
-            <a className="button ghost" href="#como-funciona">Como funciona</a>
+            <a className="button ghost" href="#como-funciona">Ver como funciona</a>
           </div>
-          <p className="muted" style={{ marginTop: 14 }}>
-            Grátis para entrar · só administradores postam · saia quando quiser
-          </p>
+          <div className="guarantees">
+            <span>Grátis para entrar</span>
+            <span>Só admins postam</span>
+            <span>Cupom conferido</span>
+            <span>Saia quando quiser</span>
+          </div>
         </div>
 
-        <div className="card" aria-label="Exemplo de oferta no grupo">
-          <span className="badge teal">Grupo CaBeni Achadinhos</span>
-          {featured ? (
-            <div style={{ marginTop: 16 }}>
-              <div className="offer-image" style={{ height: 190 }}>
-                {featured.imageUrl ? <img src={featured.imageUrl} alt="" /> : <span>🛍️</span>}
+        <div className="phone" aria-label="Como a oferta chega no grupo">
+          <div className="phone-screen">
+            <div className="phone-head">
+              <span className="phone-avatar">C</span>
+              <span>CaBeni Achadinhos<small>grupo de ofertas · só admins postam</small></span>
+            </div>
+            <div className="phone-body">
+              <div className="bubble">
+                <div className="offer-image">
+                  {featured?.imageUrl ? <img src={featured.imageUrl} alt="" /> : <span>🛍️</span>}
+                  <span className="brand-tag">@cabeniachadinhos</span>
+                </div>
+                <p style={{ margin: "10px 2px 0" }}>
+                  🔥 <strong>{featured ? featured.title : "Air Fryer 5L digital com painel touch"}</strong>
+                </p>
+                <p style={{ margin: "6px 2px 0" }}>
+                  {featured?.oldPriceCents || !featured ? (
+                    <span className="old-price">{formatBRL(featured?.oldPriceCents ?? 59990)}</span>
+                  ) : null}
+                  <strong style={{ fontSize: 20 }}>{formatBRL(featured?.priceCents ?? 32990)}</strong>
+                  {" "}<strong style={{ color: "var(--brand-dark)" }}>
+                    {featured ? `${discountPercent(featured)}% OFF` : "45% OFF"}
+                  </strong>
+                </p>
+                <div className="coupon-box">
+                  🎟️ Com o cupom <strong>{featured?.couponCode ?? "CABENI10"}</strong>:{" "}
+                  <strong>{formatBRL(featured?.couponPriceCents ?? 29691)}</strong>
+                </div>
+                <p style={{ margin: "10px 2px 0" }}>
+                  👉 {featured ? `cabeni.vercel.app/o/${featured.slug}` : "cabeni.vercel.app/o/air-fryer-5l"}
+                </p>
+                {!featured ? <p className="muted" style={{ fontSize: 12 }}>Exemplo ilustrativo de como a oferta chega.</p> : null}
+                <div className="time">09:41 ✓✓</div>
               </div>
-              <h3 style={{ marginTop: 14 }}>🔥 {featured.title}</h3>
-              <p>
-                {featured.oldPriceCents ? <span className="old-price">{formatBRL(featured.oldPriceCents)}</span> : null}
-                <span className="price">{formatBRL(featured.priceCents)}</span>
-                {discountPercent(featured) > 0 ? <strong style={{ color: "var(--brand-dark)" }}> {discountPercent(featured)}% OFF</strong> : null}
-              </p>
-              {featured.couponCode && featured.couponPriceCents ? (
-                <p className="notice success">🎟️ Com o cupom <strong>{featured.couponCode}</strong>: {formatBRL(featured.couponPriceCents)}</p>
-              ) : null}
-              <a className="button" href={`/o/${featured.slug}?c=site`} target="_blank" rel="noreferrer">Pegar essa oferta</a>
             </div>
-          ) : (
-            <div style={{ marginTop: 16 }}>
-              <h3>🔥 O garimpo de hoje já já aparece</h3>
-              <p className="muted">
-                Cada oferta chega assim: foto, preço antigo e novo, cupom aplicado
-                quando tem, e o link direto. Nada de caçar desconto em grupo lotado de anúncio.
-              </p>
-            </div>
-          )}
+          </div>
         </div>
       </section>
 
@@ -85,35 +100,68 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <section className="section" id="como-funciona">
-        <p className="eyebrow">Como funciona</p>
-        <h2>Curadoria de verdade, em 4 passos</h2>
-        <div className="grid" style={{ marginTop: 20 }}>
-          <div className="card"><span className="badge">1 · Garimpa</span><h3 style={{ marginTop: 12 }}>Radar o dia inteiro</h3><p className="muted">Mais vendidos, ofertas relâmpago e maior desconto nas categorias que importam: casa, cozinha, beleza e tech.</p></div>
-          <div className="card"><span className="badge">2 · Confere</span><h3 style={{ marginTop: 12 }}>Cupom e preço final</h3><p className="muted">Se tem cupom válido, o preço que você vê já é o preço com cupom, com o código do lado. Sem código inválido.</p></div>
-          <div className="card"><span className="badge">3 · Seleciona</span><h3 style={{ marginTop: 12 }}>Só o que vale</h3><p className="muted">Desconto mínimo, nada repetido toda hora e ritmo espaçado. Grupo que você não precisa silenciar.</p></div>
-          <div className="card"><span className="badge">4 · Entrega</span><h3 style={{ marginTop: 12 }}>WhatsApp e Telegram</h3><p className="muted">A mesma oferta, no canal que você preferir, com link direto para comprar antes que o preço volte.</p></div>
+      <section className="section">
+        <p className="eyebrow">o problema</p>
+        <h2>Grupo de ofertas morre quando a oferta para.</h2>
+        <div className="vs" style={{ marginTop: 22 }}>
+          <div className="card bad">
+            <h3>❌ Procurando na mão</h3>
+            <ul>
+              <li>Você abre 5 apps e não acha nada que preste</li>
+              <li>Cupom vencido ou que não se aplica ao produto</li>
+              <li>Preço "promocional" que é o preço de sempre</li>
+              <li>Quando acha, a oferta relâmpago já acabou</li>
+            </ul>
+          </div>
+          <div className="card good">
+            <h3>✅ Com o CaBeni</h3>
+            <ul>
+              <li>Radar garimpando Shopee e Mercado Livre o dia todo</li>
+              <li>Cupom conferido, com preço final já calculado</li>
+              <li>Desconto mínimo e nada repetido toda hora</li>
+              <li>Oferta pronta no WhatsApp e no Telegram</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="dark-section" id="como-funciona">
+        <p className="eyebrow">motor de ofertas 24h</p>
+        <h2>Como funciona, em 4 etapas</h2>
+        <div className="steps" style={{ marginTop: 24 }}>
+          <div className="card"><span className="step-num">01</span><h3 style={{ marginTop: 10 }}>Garimpa</h3><p className="muted">Mais vendidos, maior desconto e ofertas relâmpago nas categorias escolhidas.</p></div>
+          <div className="card"><span className="step-num">02</span><h3 style={{ marginTop: 10 }}>Aplica o cupom</h3><p className="muted">Confere mínimo, teto, categoria e validade. O preço que você vê já é o final.</p></div>
+          <div className="card"><span className="step-num">03</span><h3 style={{ marginTop: 10 }}>Monta a mensagem</h3><p className="muted">Foto com a marca do canal, preço antigo e novo, código do cupom e link direto.</p></div>
+          <div className="card"><span className="step-num">04</span><h3 style={{ marginTop: 10 }}>Entrega no ritmo</h3><p className="muted">Fila espaçada com janela de horário e variação, para o grupo não virar spam.</p></div>
         </div>
       </section>
 
       <section className="section" id="ofertas">
-        <p className="eyebrow">Selecionadas</p>
+        <p className="eyebrow">selecionadas</p>
         <h2>Ofertas em destaque</h2>
         <div className="grid" style={{ marginTop: 20 }}>
           {offers.map((offer) => <OfferCard key={offer.id} offer={offer} />)}
         </div>
         {offers.length === 0 ? (
-          <div className="notice">{hasEntry
-            ? "A curadoria de hoje ainda não saiu. Entra no grupo que você recebe assim que publicar."
-            : "A primeira curadoria está sendo preparada. O grupo abre em breve, com as primeiras ofertas conferidas."}</div>
-        ) : null}
-        {hasEntry ? (
-          <div className="actions"><a className="button" href="/entrar?origem=site-ofertas">Quero receber no WhatsApp</a></div>
+          <div className="notice">A curadoria de hoje ainda não saiu. Assim que publicar, aparece aqui e nos canais.</div>
         ) : null}
       </section>
 
       <section className="section">
-        <p className="eyebrow">Perguntas frequentes</p>
+        <p className="eyebrow">o que o CaBeni faz por você</p>
+        <h2>Tudo pensado para você só clicar e economizar</h2>
+        <div className="feature-grid" style={{ marginTop: 22 }}>
+          <div className="card"><h3>🎟️ Cupom aplicado no preço</h3><p className="muted">Nada de código inválido: regra conferida produto a produto e preço final na mensagem.</p></div>
+          <div className="card"><h3>🛡️ Ritmo anti-spam</h3><p className="muted">Intervalo entre ofertas, janela de horário e deduplicação. Grupo que você não silencia.</p></div>
+          <div className="card"><h3>🏷️ Marca na foto</h3><p className="muted">Toda oferta sai com a identidade do CaBeni, mesmo quando alguém encaminha.</p></div>
+          <div className="card"><h3>🔗 Um link só para entrar</h3><p className="muted">Bio, story ou QR: o link de entrada leva direto ao grupo, sem trocar endereço.</p></div>
+          <div className="card"><h3>📲 WhatsApp e Telegram</h3><p className="muted">A mesma oferta nos dois canais. Você acompanha onde preferir.</p></div>
+          <div className="card"><h3>🎯 Curadoria com critério</h3><p className="muted">Desconto mínimo, categorias certas e palavras proibidas fora. Só entra o que vale.</p></div>
+        </div>
+      </section>
+
+      <section className="section">
+        <p className="eyebrow">perguntas frequentes</p>
         <h2>Antes de entrar</h2>
         <div className="grid two" style={{ marginTop: 20 }}>
           <div className="card"><h3>É grátis mesmo?</h3><p className="muted">É. Você entra no grupo e recebe as ofertas. Quando compra pelo link, a loja paga uma comissão ao CaBeni — você não paga nada a mais por isso.</p></div>
@@ -121,7 +169,21 @@ export default async function HomePage() {
           <div className="card"><h3>Os cupons funcionam?</h3><p className="muted">Só divulgamos cupom conferido, com preço final calculado e validade. Se o cupom não se aplica à oferta, ele nem aparece.</p></div>
           <div className="card"><h3>Posso sair quando quiser?</h3><p className="muted">Pode, sem falar com ninguém. E se preferir, acompanhe pelo Telegram em vez do WhatsApp.</p></div>
         </div>
-        <p className="muted" style={{ marginTop: 22 }}>
+      </section>
+
+      <section className="cta-final">
+        <h2>As próximas ofertas já estão sendo garimpadas.</h2>
+        <p style={{ opacity: .92, fontSize: 18 }}>
+          Entra no grupo grátis e recebe a próxima seleção direto no WhatsApp.
+        </p>
+        <div className="actions" style={{ justifyContent: "center" }}>
+          {hasEntry ? (
+            <a className="button" href="/entrar?origem=site-final">Entrar no grupo grátis</a>
+          ) : (
+            <a className="button" href="#ofertas">Ver ofertas de hoje</a>
+          )}
+        </div>
+        <p className="muted" style={{ marginTop: 22, color: "#ffedd5" }}>
           Feito pelo Anderson, em Telêmaco Borba. <Link href="/admin">Área do Anderson</Link>
         </p>
       </section>
