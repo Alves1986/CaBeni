@@ -26,29 +26,29 @@ export default async function HomePage() {
     <main>
       <section className="hero">
         <div>
-          <p className="eyebrow">automação de ofertas · WhatsApp e Telegram</p>
+          <p className="eyebrow">loja de achadinhos · curadoria conferida</p>
           <h1>
-            Ofertas boas chegando no seu grupo <span className="accent">o dia inteiro.</span>
+            Achadinhos que vendem bem, <span className="accent">pelo menor preço.</span>
             <br />Sem você procurar nada.
           </h1>
           <p className="lead">
-            O CaBeni garimpa a Shopee e o Mercado Livre, confere o cupom e calcula
-            o preço final, monta a mensagem com a marca do canal e entrega no grupo
-            no ritmo certo — espaçado, sem repetir e sem spam.
+            O CaBeni garimpa o Mercado Livre e a Shopee e só coloca na loja o que
+            passa na curadoria: desconto real, avaliação alta e muita venda
+            comprovada. E as melhores do dia também chegam no seu WhatsApp.
           </p>
           <div className="actions">
             {hasEntry ? (
-              <a className="button" href="/entrar?origem=site">Entrar no grupo grátis</a>
+              <a className="button" href="/loja">Entrar na loja</a>
             ) : (
-              <a className="button" href="#ofertas">Ver ofertas de hoje</a>
+              <a className="button" href="/loja">Entrar na loja</a>
             )}
-            <a className="button ghost" href="#como-funciona">Ver como funciona</a>
+            <a className="button ghost" href="/entrar?origem=site">Receber no WhatsApp</a>
           </div>
           <div className="guarantees">
-            <span>Grátis para entrar</span>
-            <span>Só admins postam</span>
+            <span>Curadoria conferida</span>
+            <span>Desconto real</span>
             <span>Cupom conferido</span>
-            <span>Saia quando quiser</span>
+            <span>Sem custo extra</span>
           </div>
         </div>
 
@@ -184,7 +184,7 @@ export default async function HomePage() {
           {hasEntry ? (
             <a className="button" href="/entrar?origem=site-final">Entrar no grupo grátis</a>
           ) : (
-            <a className="button" href="#ofertas">Ver ofertas de hoje</a>
+            <a className="button" href="/loja">Entrar na loja</a>
           )}
         </div>
         <p className="muted" style={{ marginTop: 22, color: "#ffedd5" }}>
