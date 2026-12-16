@@ -15,16 +15,22 @@ export function discountPercent(offer: Pick<Offer, "priceCents" | "oldPriceCents
   return Math.round((1 - offer.priceCents / offer.oldPriceCents) * 100);
 }
 
-/** Nota 0-100 para curadoria: desconto pesa mais, comissão e preço acessível ajudam. */
+/**
+ * Nota 0-100 para curadoria, medindo chance de venda rápida:
+ * desconto (40) + avaliação dos compradores (30) + volume de vendas (30).
+ */
 export function scoreOffer(input: {
   priceCents: number;
   oldPriceCents?: number;
   commissionRate?: number;
+  rating?: number;
+  salesCount?: number;
 }): number {
   const discount = discountPercent(input);
-  const commission = Math.min(input.commissionRate ?? 0, 30);
-  const priceBonus = input.priceCents <= 5000 ? 15 : input.priceCents <= 15000 ? 10 : input.priceCents <= 30000 ? 5 : 0;
-  return Math.max(0, Math.min(100, Math.round(discount * 1.6 + commission * 1.2 + priceBonus)));
+  const discountPart = (Math.min(discount, 70) / 70) * 40;
+  const ratingPart = Math.max((input.rating ?? 0) - 4.0, 0) * 30;
+  const salesPart = Math.min(Math.log10(Math.max(input.salesCount ?? 0, 1)) / 6, 1) * 30;
+  return Math.max(0, Math.min(100, Math.round(discountPart + ratingPart + salesPart)));
 }
 
 export function formatBRL(cents: number): string {

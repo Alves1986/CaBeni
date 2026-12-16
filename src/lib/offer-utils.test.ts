@@ -11,7 +11,8 @@ describe("offer-utils", () => {
 
   it("calcula desconto e nota", () => {
     expect(discountPercent({ priceCents: 5000, oldPriceCents: 10000 })).toBe(50);
-    expect(scoreOffer({ priceCents: 5000, oldPriceCents: 10000, commissionRate: 10 })).toBeGreaterThan(80);
+    expect(scoreOffer({ priceCents: 5000, oldPriceCents: 10000, rating: 4.9, salesCount: 100000 })).toBeGreaterThan(75);
+    expect(scoreOffer({ priceCents: 9000, oldPriceCents: 10000, rating: 4.1, salesCount: 10 })).toBeLessThan(30);
   });
 
   it("monta copy com aviso de afiliado", () => {
