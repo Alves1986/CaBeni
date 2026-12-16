@@ -184,7 +184,7 @@ export function NewOfferForm() {
   return (
     <form className="form card" onSubmit={submit} ref={formRef}>
       <label className="field"><span>Seu link de afiliado</span>
-        <input name="affiliateUrl" type="url" placeholder="Cole o link do Mercado Livre ou da Shopee" required />
+        <input name="affiliateUrl" type="url" placeholder="Mercado Livre: link meli.la dos Afiliados · Shopee: link de compartilhamento" required />
       </label>
       <button className="button secondary" type="button" disabled={importing} onClick={importFromLink}>
         {importing ? "Puxando oferta..." : "⬇️ Puxar oferta e preencher tudo"}

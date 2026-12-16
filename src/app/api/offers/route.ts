@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { affiliateLinkError } from "@/lib/affiliate-link";
 import { isAdmin } from "@/lib/auth";
 import { createOffer } from "@/lib/repository";
 
@@ -29,6 +30,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Dados inválidos" }, { status: 400 });
   }
   const data = parsed.data;
+  const linkError = affiliateLinkError(data.marketplace, data.affiliateUrl);
+  if (linkError) return NextResponse.json({ error: linkError }, { status: 400 });
   const offer = await createOffer({
     marketplace: data.marketplace,
     title: data.title,
