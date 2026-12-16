@@ -222,3 +222,11 @@ html, body { overflow-x: hidden; }
   .stats { gap: 12px; }
   .stat strong { font-size: 26px; }
 }
+
+/* Correção mobile: hero em uma coluna (a grade do redesign vinha depois da media query) */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .grid, .grid.two, .steps, .feature-grid, .vs { grid-template-columns: 1fr; }
+  .phone { width: 100%; }
+  h1 { font-size: 40px; }
+}
