@@ -1,6 +1,16 @@
 {
   "crons": [
-    { "path": "/api/radar/shopee", "schedule": "0 12 * * *" },
-    { "path": "/api/queue/run", "schedule": "0 15 * * *" }
+    {
+      "path": "/api/radar/shopee",
+      "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/queue/run",
+      "schedule": "0 15 * * *"
+    },
+    {
+      "path": "/api/price-check",
+      "schedule": "0 13 * * *"
+    }
   ]
 }

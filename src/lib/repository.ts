@@ -136,6 +136,26 @@ export async function updateOfferStatus(id: string, status: OfferStatus): Promis
   await database.update(offers).set({ status, updatedAt: new Date() }).where(eq(offers.id, id));
 }
 
+export async function updateOfferPrice(
+  id: string,
+  priceCents: number,
+  oldPriceCents?: number,
+): Promise<void> {
+  const database = getDb();
+  if (!database) {
+    const offer = store.offers.find((item) => item.id === id);
+    if (offer) {
+      offer.priceCents = priceCents;
+      offer.oldPriceCents = oldPriceCents;
+    }
+    return;
+  }
+  await database
+    .update(offers)
+    .set({ priceCents, oldPriceCents: oldPriceCents ?? null, updatedAt: new Date() })
+    .where(eq(offers.id, id));
+}
+
 export async function scheduleOffer(id: string, channels: ChannelKind[], firstAt: Date): Promise<Publication[]> {
   const created: Publication[] = channels.map((channel, index) => ({
     id: randomUUID(),

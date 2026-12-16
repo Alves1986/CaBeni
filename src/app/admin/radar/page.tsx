@@ -1,5 +1,5 @@
 import { AdminShell } from "@/components/AdminShell";
-import { OfferActions, RadarButton } from "@/components/ClientActions";
+import { OfferActions, PriceCheckButton, RadarButton } from "@/components/ClientActions";
 import { OfferCard } from "@/components/OfferCard";
 import { env } from "@/lib/env";
 import { listOffers } from "@/lib/repository";
@@ -18,6 +18,7 @@ export default async function RadarPage() {
           o radar busca, pontua e joga as melhores ofertas aqui para curadoria.
         </p>
         <RadarButton />
+        <div style={{ marginTop: 14 }}><PriceCheckButton /></div>
       </div>
       <div className="grid">
         {offers.map((offer) => (

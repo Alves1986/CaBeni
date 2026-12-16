@@ -91,6 +91,36 @@ export function QueueButton() {
   );
 }
 
+export function PriceCheckButton() {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  async function run() {
+    setBusy(true); setMessage("");
+    try {
+      const data = await postJson("/api/price-check", {});
+      const changed = (data.changed ?? []) as { title: string; fromCents: number; toCents: number }[];
+      const money = (cents: number) => `R$ ${(cents / 100).toFixed(2).replace(".", ",")}`;
+      setMessage(
+        changed.length
+          ? `Preços ajustados: ${changed.map((c) => `${c.title.slice(0, 40)}... ${money(c.fromCents)} → ${money(c.toCents)}`).join(" · ")}`
+          : `Conferi ${data.checked} oferta(s): nenhum preço mudou.`,
+      );
+      router.refresh();
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : String(err));
+    } finally { setBusy(false); }
+  }
+  return (
+    <div>
+      <button className="button secondary" disabled={busy} onClick={run}>
+        {busy ? "Conferindo preços..." : "🔄 Conferir preços no marketplace"}
+      </button>
+      {message ? <div className="notice" style={{ marginTop: 12 }}>{message}</div> : null}
+    </div>
+  );
+}
+
 export function NewOfferForm() {
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
