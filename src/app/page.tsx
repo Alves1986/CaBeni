@@ -72,9 +72,11 @@ export default async function HomePage() {
                     <span className="old-price">{formatBRL(featured?.oldPriceCents ?? 59990)}</span>
                   ) : null}
                   <strong style={{ fontSize: 20 }}>{formatBRL(featured?.priceCents ?? 32990)}</strong>
-                  {" "}<strong style={{ color: "var(--brand-dark)" }}>
-                    {featured ? `${discountPercent(featured)}% OFF` : "45% OFF"}
-                  </strong>
+                  {!featured || discountPercent(featured) > 0 ? (
+                    <>{" "}<strong style={{ color: "var(--brand-dark)" }}>
+                      {featured ? `${discountPercent(featured)}% OFF` : "45% OFF"}
+                    </strong></>
+                  ) : null}
                 </p>
                 {!featured || (featured.couponCode && featured.couponPriceCents && featured.couponPriceCents < featured.priceCents) ? (
                   <div className="coupon-box">
@@ -95,10 +97,10 @@ export default async function HomePage() {
 
       {hasStats ? (
         <section className="stats">
-          <div className="card stat"><strong>{offers.length}</strong><span className="muted">ofertas selecionadas agora</span></div>
-          <div className="card stat"><strong>{avgDiscount}%</strong><span className="muted">desconto médio da seleção</span></div>
-          <div className="card stat"><strong>{publishedCount}</strong><span className="muted">ofertas já enviadas aos canais</span></div>
-          <div className="card stat"><strong>{totalClicks}</strong><span className="muted">cliques de quem já aproveita</span></div>
+          {offers.length > 0 ? <div className="card stat"><strong>{offers.length}</strong><span className="muted">ofertas selecionadas agora</span></div> : null}
+          {avgDiscount > 0 ? <div className="card stat"><strong>{avgDiscount}%</strong><span className="muted">desconto médio da seleção</span></div> : null}
+          {publishedCount > 0 ? <div className="card stat"><strong>{publishedCount}</strong><span className="muted">ofertas já enviadas aos canais</span></div> : null}
+          {totalClicks > 0 ? <div className="card stat"><strong>{totalClicks}</strong><span className="muted">cliques de quem já aproveita</span></div> : null}
         </section>
       ) : null}
 
