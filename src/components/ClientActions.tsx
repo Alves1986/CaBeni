@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 async function postJson(url: string, body: unknown) {
   const response = await fetch(url, {
@@ -93,9 +93,47 @@ export function QueueButton() {
 
 export function NewOfferForm() {
   const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
   const [busy, setBusy] = useState(false);
+  const [importing, setImporting] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+
+  function setField(name: string, value: string) {
+    const field = formRef.current?.elements.namedItem(name) as
+      | HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null;
+    if (field && value) field.value = value;
+  }
+
+  async function importFromLink() {
+    const form = formRef.current;
+    if (!form) return;
+    const url = (form.elements.namedItem("affiliateUrl") as HTMLInputElement)?.value.trim();
+    if (!url) { setError("Cole o link do produto primeiro."); return; }
+    setImporting(true); setMessage(""); setError("");
+    try {
+      const data = await postJson("/api/offers/import", { url });
+      const offer = data.offer as {
+        marketplace: string; title: string; priceCents?: number;
+        oldPriceCents?: number; imageUrl?: string; category: string;
+      };
+      const money = (cents?: number) =>
+        cents ? (cents / 100).toFixed(2).replace(".", ",") : "";
+      setField("marketplace", offer.marketplace);
+      setField("title", offer.title);
+      setField("price", money(offer.priceCents));
+      setField("oldPrice", money(offer.oldPriceCents));
+      setField("imageUrl", offer.imageUrl ?? "");
+      setField("category", offer.category);
+      setMessage(
+        offer.priceCents
+          ? "Oferta puxada e preenchida. Confira preço e categoria, depois salve."
+          : "Título e foto preenchidos, mas não achei o preço na página. Informe o preço e salve.",
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+    } finally { setImporting(false); }
+  }
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -112,7 +150,13 @@ export function NewOfferForm() {
   }
 
   return (
-    <form className="form card" onSubmit={submit}>
+    <form className="form card" onSubmit={submit} ref={formRef}>
+      <label className="field"><span>Seu link de afiliado</span>
+        <input name="affiliateUrl" type="url" placeholder="Cole o link do Mercado Livre ou da Shopee" required />
+      </label>
+      <button className="button secondary" type="button" disabled={importing} onClick={importFromLink}>
+        {importing ? "Puxando oferta..." : "⬇️ Puxar oferta e preencher tudo"}
+      </button>
       <div className="form-grid">
         <label className="field"><span>Marketplace</span>
           <select name="marketplace" defaultValue="mercado-livre">
@@ -126,9 +170,6 @@ export function NewOfferForm() {
       </div>
       <label className="field"><span>Título da oferta</span>
         <input name="title" placeholder="Nome curto e claro do produto" required />
-      </label>
-      <label className="field"><span>Seu link de afiliado</span>
-        <input name="affiliateUrl" type="url" placeholder="Cole o link gerado no portal do afiliado" required />
       </label>
       <div className="form-grid">
         <label className="field"><span>Preço atual (R$)</span>
