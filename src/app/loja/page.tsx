@@ -4,10 +4,12 @@ import { listOffers } from "@/lib/repository";
 
 export const dynamic = "force-dynamic";
 
-export default async function LojaPage() {
+export default async function LojaPage({ searchParams }: { searchParams: Promise<{ categoria?: string }> }) {
   const offers = (await listOffers()).filter((offer) =>
     ["approved", "scheduled", "published"].includes(offer.status),
   );
+  const { categoria } = await searchParams;
+  const initialCategory = categoria && offers.some((offer) => offer.category === categoria) ? categoria : "todas";
   return (
     <main className="shell" style={{ paddingTop: 28, paddingBottom: 48 }}>
       <p className="eyebrow">loja CaBeni · achadinhos conferidos</p>
@@ -17,7 +19,7 @@ export default async function LojaPage() {
         comprou e volume de vendas comprovado. Você clica, compra no Mercado Livre
         ou na Shopee e recebe em casa — sem pagar nada a mais por isso.
       </p>
-      <StoreBoard offers={offers} />
+      <StoreBoard offers={offers} initialCategory={initialCategory} />
       <p className="muted" style={{ marginTop: 28, fontSize: 13 }}>
         Preços conferidos automaticamente e sujeitos a mudança no marketplace.
         Links de afiliado: a loja pode receber comissão sem custo extra para você.{" "}

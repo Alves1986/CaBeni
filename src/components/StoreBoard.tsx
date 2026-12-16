@@ -27,8 +27,8 @@ function sortValue(offer: Offer, key: SortKey): number {
   }
 }
 
-export function StoreBoard({ offers }: { offers: Offer[] }) {
-  const [category, setCategory] = useState("todas");
+export function StoreBoard({ offers, initialCategory = "todas" }: { offers: Offer[]; initialCategory?: string }) {
+  const [category, setCategory] = useState(initialCategory);
   const [query, setQuery] = useState("");
   const [minDiscount, setMinDiscount] = useState(0);
   const [maxPrice, setMaxPrice] = useState("");
