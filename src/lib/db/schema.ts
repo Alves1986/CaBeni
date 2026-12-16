@@ -16,6 +16,8 @@ export const offers = pgTable("offers", {
   priceCents: integer("price_cents").notNull(),
   oldPriceCents: integer("old_price_cents"),
   commissionRate: numeric("commission_rate", { precision: 6, scale: 2 }),
+  rating: numeric("rating", { precision: 3, scale: 1 }),
+  salesCount: integer("sales_count"),
   category: text("category").notNull().default("geral"),
   affiliateUrl: text("affiliate_url").notNull(),
   slug: text("slug").notNull(),

@@ -12,6 +12,8 @@ export interface Offer {
   priceCents: number;
   oldPriceCents?: number;
   commissionRate?: number;
+  rating?: number;
+  salesCount?: number;
   category: string;
   affiliateUrl: string;
   slug: string;

@@ -1,6 +1,6 @@
 import { AdminShell } from "@/components/AdminShell";
-import { OfferActions, PriceCheckButton, RadarButton } from "@/components/ClientActions";
-import { OfferCard } from "@/components/OfferCard";
+import { PriceCheckButton, RadarButton } from "@/components/ClientActions";
+import { RadarBoard } from "@/components/RadarBoard";
 import { env } from "@/lib/env";
 import { listOffers } from "@/lib/repository";
 
@@ -20,15 +20,7 @@ export default async function RadarPage() {
         <RadarButton />
         <div style={{ marginTop: 14 }}><PriceCheckButton /></div>
       </div>
-      <div className="grid">
-        {offers.map((offer) => (
-          <div key={offer.id}>
-            <OfferCard offer={offer} admin />
-            <OfferActions offerId={offer.id} />
-          </div>
-        ))}
-      </div>
-      {offers.length === 0 ? <div className="notice">Nenhuma oferta no radar agora.</div> : null}
+      <RadarBoard offers={offers} />
     </AdminShell>
   );
 }

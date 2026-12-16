@@ -37,6 +37,8 @@ function mapOffer(row: typeof offers.$inferSelect): Offer {
     priceCents: row.priceCents,
     oldPriceCents: row.oldPriceCents ?? undefined,
     commissionRate: row.commissionRate ? Number(row.commissionRate) : undefined,
+    rating: row.rating ? Number(row.rating) : undefined,
+    salesCount: row.salesCount ?? undefined,
     category: row.category,
     affiliateUrl: row.affiliateUrl,
     slug: row.slug,
@@ -74,6 +76,8 @@ export interface NewOfferInput {
   priceCents: number;
   oldPriceCents?: number;
   commissionRate?: number;
+  rating?: number;
+  salesCount?: number;
   category: string;
   affiliateUrl: string;
   source: Offer["source"];
@@ -112,6 +116,8 @@ export async function createOffer(input: NewOfferInput): Promise<Offer> {
     priceCents: offer.priceCents,
     oldPriceCents: offer.oldPriceCents,
     commissionRate: offer.commissionRate?.toString(),
+    rating: offer.rating?.toString(),
+    salesCount: offer.salesCount,
     category: offer.category,
     affiliateUrl: offer.affiliateUrl,
     slug: offer.slug,
