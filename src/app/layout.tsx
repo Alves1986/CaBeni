@@ -24,10 +24,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </nav>
           </header>
           {children}
-          <footer className="footer">
-            CaBeni — nomeado em homenagem ao Caio e ao Benicio. Links de afiliado:
-            você não paga nada a mais e ajuda o canal a continuar garimpando.
-          </footer>
         </div>
       </body>
     </html>
