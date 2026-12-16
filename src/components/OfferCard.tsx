@@ -18,6 +18,11 @@ export function OfferCard({ offer, admin = false }: { offer: Offer; admin?: bool
         <span className="price">{formatBRL(offer.priceCents)}</span>
         {discount > 0 ? <strong style={{ color: "var(--brand-dark)" }}> {discount}% OFF</strong> : null}
       </div>
+      {offer.couponCode && offer.couponPriceCents ? (
+        <p className="notice success" style={{ margin: 0 }}>
+          🎟️ Com o cupom <strong>{offer.couponCode}</strong>: {formatBRL(offer.couponPriceCents)}
+        </p>
+      ) : null}
       {admin ? (
         <p className="muted">
           Nota <span className="score">{offer.score}/100</span> · status {offer.status} · origem {offer.source}

@@ -18,6 +18,8 @@ const schema = z.object({
   category: z.string().min(1).default("geral"),
   imageUrl: z.union([z.literal(""), z.string().url()]).optional(),
   copy: z.string().optional(),
+  couponCode: z.string().optional(),
+  couponPrice: z.union([z.literal(""), money]).optional(),
 });
 
 export async function POST(request: Request) {
@@ -37,6 +39,8 @@ export async function POST(request: Request) {
     category: data.category,
     imageUrl: data.imageUrl || undefined,
     copy: data.copy || undefined,
+    couponCode: data.couponCode || undefined,
+    couponPriceCents: data.couponPrice || undefined,
     source: "manual",
   });
   return NextResponse.json({ offer }, { status: 201 });

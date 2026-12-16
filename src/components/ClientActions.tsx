@@ -146,6 +146,12 @@ export function NewOfferForm() {
           <input name="imageUrl" type="url" placeholder="https://..." />
         </label>
       </div>
+      <div className="form-grid">
+        <label className="field"><span>Código do cupom (opcional)</span>
+          <input name="couponCode" placeholder="CABENI10" /></label>
+        <label className="field"><span>Preço com cupom (R$, opcional)</span>
+          <input name="couponPrice" inputMode="decimal" placeholder="39,90" /></label>
+      </div>
       <label className="field"><span>Copy personalizada (opcional, use {"{link}"})</span>
         <textarea name="copy" rows={4} placeholder="Deixe vazio para o CaBeni montar a mensagem." />
       </label>
@@ -177,6 +183,163 @@ export function LoginForm() {
       </label>
       {error ? <div className="notice error">{error}</div> : null}
       <button className="button">Entrar</button>
+    </form>
+  );
+}
+
+export function SettingsForm({ initial }: { initial: Record<string, unknown> }) {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const value = (key: string) => String(initial[key] ?? "");
+  const list = (key: string) => (Array.isArray(initial[key]) ? (initial[key] as string[]).join(", ") : "");
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true); setMessage("");
+    const form = new FormData(event.currentTarget);
+    const split = (name: string) => String(form.get(name) ?? "").split(",").map((item) => item.trim()).filter(Boolean);
+    try {
+      await postJson("/api/settings", {
+        keywords: split("keywords"),
+        negativeWords: split("negativeWords"),
+        minPriceCents: Math.round(Number(String(form.get("minPrice")).replace(",", ".")) * 100) || 0,
+        maxPriceCents: Math.round(Number(String(form.get("maxPrice")).replace(",", ".")) * 100) || 0,
+        minDiscountPercent: Number(form.get("minDiscountPercent")) || 0,
+        minCommissionRate: Number(form.get("minCommissionRate")) || 0,
+        dedupHours: Number(form.get("dedupHours")) || 72,
+        sendWindowStart: form.get("sendWindowStart"),
+        sendWindowEnd: form.get("sendWindowEnd"),
+        intervalMinutes: Number(form.get("intervalMinutes")) || 30,
+        jitterMinutes: Number(form.get("jitterMinutes")) || 0,
+        brandOnImage: form.get("brandOnImage") === "on",
+        copyTemplate: form.get("copyTemplate") ?? "",
+      });
+      setMessage("Automação salva. Vale para o próximo radar e para a fila.");
+      router.refresh();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : String(error));
+    } finally { setBusy(false); }
+  }
+
+  return (
+    <form className="form card" onSubmit={submit}>
+      <h2>Radar Shopee</h2>
+      <label className="field"><span>Palavras-chave (separadas por vírgula)</span>
+        <input name="keywords" defaultValue={list("keywords")} /></label>
+      <label className="field"><span>Palavras negativas — nunca postar</span>
+        <input name="negativeWords" defaultValue={list("negativeWords")} placeholder="usado, quebrado, réplica" /></label>
+      <div className="form-grid">
+        <label className="field"><span>Preço mínimo (R$)</span>
+          <input name="minPrice" inputMode="decimal" defaultValue={Number(initial.minPriceCents ?? 0) / 100 || ""} /></label>
+        <label className="field"><span>Preço máximo (R$)</span>
+          <input name="maxPrice" inputMode="decimal" defaultValue={Number(initial.maxPriceCents ?? 0) / 100 || ""} /></label>
+        <label className="field"><span>Desconto mínimo %</span>
+          <input name="minDiscountPercent" type="number" min="0" max="100" defaultValue={value("minDiscountPercent")} /></label>
+        <label className="field"><span>Comissão mínima %</span>
+          <input name="minCommissionRate" type="number" min="0" max="100" defaultValue={value("minCommissionRate")} /></label>
+      </div>
+      <h2>Fila anti-ban</h2>
+      <div className="form-grid">
+        <label className="field"><span>Não repetir produto por (horas)</span>
+          <input name="dedupHours" type="number" min="1" defaultValue={value("dedupHours")} /></label>
+        <label className="field"><span>Intervalo entre ofertas (minutos)</span>
+          <input name="intervalMinutes" type="number" min="1" defaultValue={value("intervalMinutes")} /></label>
+        <label className="field"><span>Variação aleatória (minutos)</span>
+          <input name="jitterMinutes" type="number" min="0" defaultValue={value("jitterMinutes")} /></label>
+        <label className="field"><span>Janela de envio</span>
+          <span style={{ display: "flex", gap: 8 }}>
+            <input name="sendWindowStart" type="time" defaultValue={value("sendWindowStart")} />
+            <input name="sendWindowEnd" type="time" defaultValue={value("sendWindowEnd")} />
+          </span></label>
+      </div>
+      <h2>Mensagem</h2>
+      <label className="field"><span>Layout personalizado (opcional)</span>
+        <textarea name="copyTemplate" rows={6} defaultValue={value("copyTemplate")}
+          placeholder={"🔥 {titulo}\n\n💰 De {preco_antigo} por {preco} ({desconto})\n{bloco_cupom}\n\n👉 {link}"} /></label>
+      <p className="muted">Variáveis: {"{titulo} {preco} {preco_antigo} {desconto} {cupom} {preco_cupom} {bloco_cupom} {categoria} {canal} {link}"}</p>
+      <label style={{ display: "flex", gap: 10, alignItems: "center", fontWeight: 800 }}>
+        <input name="brandOnImage" type="checkbox" defaultChecked={Boolean(initial.brandOnImage)} style={{ width: "auto" }} />
+        Marca do CaBeni na foto da oferta
+      </label>
+      {message ? <div className="notice success">{message}</div> : null}
+      <button className="button" disabled={busy}>{busy ? "Salvando..." : "Salvar automação"}</button>
+    </form>
+  );
+}
+
+export function CouponForm() {
+  const router = useRouter();
+  const [message, setMessage] = useState("");
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    try {
+      await postJson("/api/coupons", Object.fromEntries(form.entries()));
+      setMessage("Cupom salvo. O radar aplica sozinho quando a oferta se encaixa.");
+      event.currentTarget.reset();
+      router.refresh();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : String(error));
+    }
+  }
+  return (
+    <form className="form card" onSubmit={submit}>
+      <h2>Novo cupom</h2>
+      <div className="form-grid">
+        <label className="field"><span>Marketplace</span>
+          <select name="marketplace"><option value="shopee">Shopee</option><option value="mercado-livre">Mercado Livre</option></select></label>
+        <label className="field"><span>Código</span><input name="code" required placeholder="CABENI10" /></label>
+        <label className="field"><span>Desconto %</span><input name="discountPercent" inputMode="decimal" placeholder="10" /></label>
+        <label className="field"><span>Compra mínima (R$)</span><input name="minPrice" inputMode="decimal" placeholder="49,90" /></label>
+        <label className="field"><span>Teto do desconto (R$)</span><input name="maxDiscount" inputMode="decimal" placeholder="20,00" /></label>
+        <label className="field"><span>Categoria (opcional)</span><input name="category" placeholder="casa" /></label>
+      </div>
+      <label className="field"><span>Descrição</span><input name="description" placeholder="10% OFF acima de R$ 49,90" /></label>
+      <label className="field"><span>Válido até</span><input name="validUntil" type="datetime-local" /></label>
+      {message ? <div className="notice success">{message}</div> : null}
+      <button className="button">Salvar cupom</button>
+    </form>
+  );
+}
+
+export function DeleteCouponButton({ id }: { id: string }) {
+  const router = useRouter();
+  return (
+    <button className="button small ghost" onClick={async () => {
+      await fetch(`/api/coupons?id=${id}`, { method: "DELETE" });
+      router.refresh();
+    }}>Excluir</button>
+  );
+}
+
+export function MessageForm() {
+  const router = useRouter();
+  const [message, setMessage] = useState("");
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    try {
+      await postJson("/api/messages", Object.fromEntries(form.entries()));
+      setMessage("Mensagem programada. Ela sai pela fila no horário marcado.");
+      event.currentTarget.reset();
+      router.refresh();
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : String(error));
+    }
+  }
+  return (
+    <form className="form card" onSubmit={submit}>
+      <h2>Programar mensagem no grupo</h2>
+      <div className="form-grid">
+        <label className="field"><span>Canal</span>
+          <select name="channel"><option value="ambos">WhatsApp e Telegram</option><option value="whatsapp">Só WhatsApp</option><option value="telegram">Só Telegram</option></select></label>
+        <label className="field"><span>Quando</span><input name="scheduledAt" type="datetime-local" required /></label>
+      </div>
+      <label className="field"><span>Texto</span>
+        <textarea name="text" rows={4} required placeholder="Bom dia! Hoje tem garimpo de cozinha a partir das 9h 👀" /></label>
+      {message ? <div className="notice success">{message}</div> : null}
+      <button className="button">Programar</button>
     </form>
   );
 }

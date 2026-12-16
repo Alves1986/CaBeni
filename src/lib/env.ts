@@ -17,6 +17,8 @@ export const env = {
   get waAkgApiKey() { return process.env.WA_AKG_API_KEY ?? ""; },
   get waAkgSessionId() { return process.env.WA_AKG_SESSION_ID ?? ""; },
   get waAkgGroupId() { return process.env.WA_AKG_GROUP_ID ?? ""; },
+  get whatsappGroupUrl() { return process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL ?? ""; },
+  get telegramChannelUrl() { return process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL ?? ""; },
   get cronSecret() { return process.env.CRON_SECRET ?? ""; },
 };
 

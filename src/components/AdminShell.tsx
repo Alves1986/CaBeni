@@ -14,6 +14,9 @@ export async function AdminShell({ title, children }: { title: string; children:
         <Link href="/admin/nova-oferta">Nova oferta</Link>
         <Link href="/admin/fila">Fila</Link>
         <Link href="/admin/canais">Canais</Link>
+        <Link href="/admin/automacao">Automação</Link>
+        <Link href="/admin/cupons">Cupons</Link>
+        <Link href="/admin/mensagens">Mensagens</Link>
         <Link href="/admin/resultados">Resultados</Link>
       </nav>
       {isDemoAdminAllowed() ? (

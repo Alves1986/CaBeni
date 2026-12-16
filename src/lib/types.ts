@@ -19,6 +19,9 @@ export interface Offer {
   status: OfferStatus;
   source: "radar" | "manual";
   copy?: string;
+  couponCode?: string;
+  couponPriceCents?: number;
+  videoUrl?: string;
   validUntil?: string;
   createdAt: string;
 }
@@ -39,3 +42,62 @@ export interface Click {
   channel: string;
   createdAt: string;
 }
+
+export interface Coupon {
+  id: string;
+  ownerId: string;
+  marketplace: Marketplace;
+  code: string;
+  description: string;
+  discountPercent?: number;
+  discountCents?: number;
+  minPriceCents?: number;
+  maxDiscountCents?: number;
+  category?: string;
+  validUntil?: string;
+  active: boolean;
+  createdAt: string;
+}
+
+export interface ScheduledMessage {
+  id: string;
+  ownerId: string;
+  channel: ChannelKind;
+  text: string;
+  scheduledAt: string;
+  status: "queued" | "sent" | "failed";
+  sentAt?: string;
+  error?: string;
+}
+
+export interface AutomationSettings {
+  keywords: string[];
+  negativeWords: string[];
+  minPriceCents: number;
+  maxPriceCents: number;
+  minDiscountPercent: number;
+  minCommissionRate: number;
+  dedupHours: number;
+  sendWindowStart: string;
+  sendWindowEnd: string;
+  intervalMinutes: number;
+  jitterMinutes: number;
+  brandOnImage: boolean;
+  copyTemplate: string;
+}
+
+export const DEFAULT_SETTINGS: AutomationSettings = {
+  keywords: ["casa", "cozinha", "beleza", "tech"],
+  negativeWords: [],
+  minPriceCents: 0,
+  maxPriceCents: 0,
+  minDiscountPercent: 20,
+  minCommissionRate: 0,
+  dedupHours: 72,
+  sendWindowStart: "08:00",
+  sendWindowEnd: "22:00",
+  intervalMinutes: 30,
+  jitterMinutes: 7,
+  brandOnImage: true,
+  copyTemplate: "",
+};

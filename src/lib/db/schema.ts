@@ -1,4 +1,4 @@
-import { index, integer, numeric, pgTable, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
+import { boolean, index, integer, jsonb, numeric, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from "drizzle-orm/pg-core";
 
 export const owners = pgTable("owners", {
   id: text("id").primaryKey(),
@@ -23,6 +23,9 @@ export const offers = pgTable("offers", {
   status: text("status").notNull().default("radar"),
   source: text("source").notNull().default("manual"),
   copy: text("copy"),
+  couponCode: text("coupon_code"),
+  couponPriceCents: integer("coupon_price_cents"),
+  videoUrl: text("video_url"),
   validUntil: timestamp("valid_until", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
@@ -75,4 +78,47 @@ export const priceObservations = pgTable("price_observations", {
   offerId: uuid("offer_id").notNull().references(() => offers.id),
   priceCents: integer("price_cents").notNull(),
   observedAt: timestamp("observed_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const settings = pgTable("settings", {
+  ownerId: text("owner_id").notNull().references(() => owners.id),
+  key: text("key").notNull(),
+  value: jsonb("value").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [primaryKey({ columns: [table.ownerId, table.key] })]);
+
+export const coupons = pgTable("coupons", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  ownerId: text("owner_id").notNull().references(() => owners.id),
+  marketplace: text("marketplace").notNull(),
+  code: text("code").notNull(),
+  description: text("description").notNull().default(""),
+  discountPercent: numeric("discount_percent", { precision: 6, scale: 2 }),
+  discountCents: integer("discount_cents"),
+  minPriceCents: integer("min_price_cents"),
+  maxDiscountCents: integer("max_discount_cents"),
+  category: text("category"),
+  validUntil: timestamp("valid_until", { withTimezone: true }),
+  active: boolean("active").notNull().default(true),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+export const scheduledMessages = pgTable("scheduled_messages", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  ownerId: text("owner_id").notNull().references(() => owners.id),
+  channel: text("channel").notNull(),
+  text: text("text").notNull(),
+  scheduledAt: timestamp("scheduled_at", { withTimezone: true }).notNull(),
+  status: text("status").notNull().default("queued"),
+  sentAt: timestamp("sent_at", { withTimezone: true }),
+  error: text("error"),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+}, (table) => [index("scheduled_messages_due_idx").on(table.status, table.scheduledAt)]);
+
+export const entryClicks = pgTable("entry_clicks", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  ownerId: text("owner_id").notNull().references(() => owners.id),
+  source: text("source").notNull().default("direto"),
+  destination: text("destination").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });

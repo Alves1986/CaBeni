@@ -8,3 +8,5 @@ export async function POST(request: Request) {
   }
   return NextResponse.json(await runQueue());
 }
+
+export async function GET(request: Request) { return POST(request); }
