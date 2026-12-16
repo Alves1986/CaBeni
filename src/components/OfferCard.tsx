@@ -51,7 +51,7 @@ export function OfferCard({ offer, admin = false }: { offer: Offer; admin?: bool
           Nota <span className="score">{offer.score}/100</span> · status {offer.status}
         </p>
       ) : (
-        <a className="button" href={`/o/${offer.slug}?c=site`} target="_blank" rel="noreferrer">
+        <a className="button" href={`/o/${offer.slug}?c=loja`} target="_blank" rel="noreferrer">
           Ver oferta
         </a>
       )}

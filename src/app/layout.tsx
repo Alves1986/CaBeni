@@ -18,11 +18,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <span>CaBeni<small>achadinhos do Anderson</small></span>
             </Link>
             <nav className="nav">
-              <Link href="/">Ofertas</Link>
-              <Link href="/admin">Painel</Link>
-              <Link href="/admin/radar">Radar</Link>
-              <Link href="/admin/nova-oferta">Nova oferta</Link>
-              <Link href="/admin/fila">Fila</Link>
+              <Link href="/loja">Loja</Link>
+              <Link href="/entrar?origem=site">WhatsApp</Link>
+              <Link href="/admin">Gestão</Link>
             </nav>
           </header>
           {children}
