@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { OfferCard } from "@/components/OfferCard";
 import { discountPercent } from "@/lib/offer-utils";
 import type { Offer } from "@/lib/types";
@@ -27,12 +27,31 @@ function sortValue(offer: Offer, key: SortKey): number {
   }
 }
 
-export function StoreBoard({ offers, initialCategory = "todas" }: { offers: Offer[]; initialCategory?: string }) {
+export function StoreBoard({
+  offers,
+  initialCategory = "todas",
+  initialQuery = "",
+  initialSort = "score",
+}: {
+  offers: Offer[];
+  initialCategory?: string;
+  initialQuery?: string;
+  initialSort?: SortKey;
+}) {
   const [category, setCategory] = useState(initialCategory);
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialQuery);
   const [minDiscount, setMinDiscount] = useState(0);
   const [maxPrice, setMaxPrice] = useState("");
-  const [sort, setSort] = useState<SortKey>("score");
+  const [sort, setSort] = useState<SortKey>(initialSort);
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (category !== "todas") params.set("categoria", category);
+    if (query) params.set("q", query);
+    if (sort !== "score") params.set("ordenar", sort);
+    const suffix = params.toString();
+    window.history.replaceState(null, "", suffix ? `/loja?${suffix}` : "/loja");
+  }, [category, query, sort]);
 
   const categories = useMemo(() => {
     const counts = new Map<string, number>();

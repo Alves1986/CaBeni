@@ -22,23 +22,26 @@ export function OfferCard({ offer, admin = false }: { offer: Offer; admin?: bool
         <span className="offer-badge marketplace">
           {offer.marketplace === "shopee" ? "Shopee" : "Mercado Livre"}
         </span>
-        <span className="offer-badge category">{offer.category}</span>
       </div>
+      <span className="offer-category">{offer.category}</span>
       <h3>{offer.title}</h3>
-      <div>
-        {offer.oldPriceCents ? <span className="old-price">{formatBRL(offer.oldPriceCents)}</span> : null}
-        <span className="price">{formatBRL(offer.priceCents)}</span>
-      </div>
-      {commissionCents ? (
-        <div className="commission-strip">
-          <span>COMISSÃO</span>
-          <strong>{formatBRL(commissionCents)}</strong>
-        </div>
-      ) : null}
       {offer.rating || sales ? (
         <div className="offer-meta">
           <span>{offer.rating ? `⭐ ${offer.rating.toLocaleString("pt-BR")}` : ""}</span>
           <span>{sales ?? ""}</span>
+        </div>
+      ) : null}
+      <div>
+        {offer.oldPriceCents ? <span className="old-price">{formatBRL(offer.oldPriceCents)}</span> : null}
+        <span className="price">{formatBRL(offer.priceCents)}</span>
+      </div>
+      {offer.oldPriceCents && offer.oldPriceCents > offer.priceCents ? (
+        <span className="offer-saving">economia de {formatBRL(offer.oldPriceCents - offer.priceCents)}</span>
+      ) : null}
+      {commissionCents ? (
+        <div className="commission-strip">
+          <span>COMISSÃO</span>
+          <strong>{formatBRL(commissionCents)}</strong>
         </div>
       ) : null}
       {offer.couponCode && offer.couponPriceCents ? (
@@ -52,7 +55,7 @@ export function OfferCard({ offer, admin = false }: { offer: Offer; admin?: bool
         </p>
       ) : (
         <a className="button" href={`/o/${offer.slug}?c=loja`} target="_blank" rel="noreferrer">
-          Ver oferta
+          Pegar oferta →
         </a>
       )}
     </article>
