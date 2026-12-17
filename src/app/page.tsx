@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { OfferCard, formatSales } from "@/components/OfferCard";
+import { OfferCard, formatSales, whatsappShareUrl } from "@/components/OfferCard";
 import { env } from "@/lib/env";
 import { discountPercent, formatBRL } from "@/lib/offer-utils";
 import { listOffers } from "@/lib/repository";
@@ -74,7 +74,7 @@ export default async function HomePage() {
           </div>
         </div>
         {hero ? (
-          <a className="hero-product" href={`/o/${hero.slug}?c=loja`} target="_blank" rel="noreferrer">
+          <div className="hero-product">
             <span className="hero-product-tag">🏆 Achado do dia · -{discountPercent(hero)}%</span>
             {hero.imageUrl ? <img src={hero.imageUrl} alt="" /> : null}
             <strong>{hero.title}</strong>
@@ -86,8 +86,18 @@ export default async function HomePage() {
               {hero.oldPriceCents ? <span className="old-price">{formatBRL(hero.oldPriceCents)}</span> : null}
               <span className="price" style={{ fontSize: 30 }}>{formatBRL(hero.priceCents)}</span>
             </span>
-            <span className="button">Pegar oferta →</span>
-          </a>
+            <a className="button" href={`/o/${hero.slug}?c=loja`} target="_blank" rel="noreferrer">
+              Pegar oferta →
+            </a>
+            <a
+              className="button whatsapp-share"
+              href={whatsappShareUrl(hero)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              💬 Compartilhar no WhatsApp
+            </a>
+          </div>
         ) : null}
       </section>
 

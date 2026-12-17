@@ -427,3 +427,10 @@ h3 { font-size: 17px; line-height: 1.3; }
   .topbar .nav { margin-left: auto; }
   .header-search { order: 3; flex-basis: 100%; max-width: none; }
 }
+
+/* CTA de compartilhamento no WhatsApp */
+.button.whatsapp-share {
+  background: #128c4a; color: #fff; border-color: #128c4a;
+  min-height: 44px; display: flex; align-items: center; justify-content: center;
+}
+.button.whatsapp-share:hover { background: #0e733c; }
