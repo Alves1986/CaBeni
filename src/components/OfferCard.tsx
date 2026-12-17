@@ -76,19 +76,9 @@ export function OfferCard({ offer, admin = false }: { offer: Offer; admin?: bool
           Nota <span className="score">{offer.score}/100</span> · status {offer.status}
         </p>
       ) : (
-        <>
-          <a className="button" href={`/o/${offer.slug}?c=loja`} target="_blank" rel="noreferrer">
-            Pegar oferta →
-          </a>
-          <a
-            className="button whatsapp-share"
-            href={whatsappShareUrl(offer)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            💬 Compartilhar no WhatsApp
-          </a>
-        </>
+        <a className="button" href={`/o/${offer.slug}?c=loja`} target="_blank" rel="noreferrer">
+          Pegar oferta →
+        </a>
       )}
     </article>
   );

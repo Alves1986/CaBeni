@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { OfferCard, formatSales, whatsappShareUrl } from "@/components/OfferCard";
+import { OfferCard, formatSales } from "@/components/OfferCard";
 import { env } from "@/lib/env";
 import { discountPercent, formatBRL } from "@/lib/offer-utils";
 import { listOffers } from "@/lib/repository";
@@ -88,14 +88,6 @@ export default async function HomePage() {
             </span>
             <a className="button" href={`/o/${hero.slug}?c=loja`} target="_blank" rel="noreferrer">
               Pegar oferta →
-            </a>
-            <a
-              className="button whatsapp-share"
-              href={whatsappShareUrl(hero)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              💬 Compartilhar no WhatsApp
             </a>
           </div>
         ) : null}

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { OfferCard } from "@/components/OfferCard";
+import { OfferCard, whatsappShareUrl } from "@/components/OfferCard";
 import { discountPercent } from "@/lib/offer-utils";
 import type { Offer } from "@/lib/types";
 
@@ -77,6 +77,11 @@ function CardActions({ offer }: { offer: Offer }) {
         <button className="button" disabled={Boolean(busy)} onClick={() => act("schedule")}>
           {busy === "schedule" ? "Agendando..." : "Agendar"}
         </button>
+      </div>
+      <div className="card-actions" style={{ marginTop: 8 }}>
+        <a className="button small whatsapp-share" href={whatsappShareUrl(offer)} target="_blank" rel="noreferrer">
+          💬 Compartilhar no WhatsApp
+        </a>
       </div>
       <div className="card-actions" style={{ marginTop: 8 }}>
         <button className="button small ghost" disabled={Boolean(busy)} onClick={() => act("approve")}>Aprovar</button>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AdminShell } from "@/components/AdminShell";
 import { OfferActions } from "@/components/ClientActions";
+import { whatsappShareUrl } from "@/components/OfferCard";
 import { formatBRL } from "@/lib/offer-utils";
 import { listClicks, listOffers } from "@/lib/repository";
 
@@ -69,7 +70,18 @@ export default async function ProdutosPage({
                 <td><span className="score">{offer.score}</span></td>
                 <td>{STATUS_LABEL[offer.status] ?? offer.status}</td>
                 <td><strong>{clickCount.get(offer.id) ?? 0}</strong></td>
-                <td><OfferActions offerId={offer.id} /></td>
+                <td>
+                  <a
+                    className="button small whatsapp-share"
+                    href={whatsappShareUrl(offer)}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ marginBottom: 8 }}
+                  >
+                    💬 Compartilhar no WhatsApp
+                  </a>
+                  <OfferActions offerId={offer.id} />
+                </td>
               </tr>
             ))}
           </tbody>
