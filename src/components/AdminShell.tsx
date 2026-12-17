@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { isAdmin, isDemoAdminAllowed } from "@/lib/auth";
+import { LogoutButton } from "@/components/LogoutButton";
 
 export async function AdminShell({ title, children }: { title: string; children: React.ReactNode }) {
   if (!(await isAdmin())) redirect("/admin/login");
@@ -20,6 +21,7 @@ export async function AdminShell({ title, children }: { title: string; children:
         <Link href="/admin/automacao">Automação</Link>
         <Link href="/admin/nova-oferta">+ Novo produto</Link>
         <Link href="/loja">Ver loja ↗</Link>
+        <LogoutButton />
       </nav>
       {isDemoAdminAllowed() ? (
         <div className="notice" style={{ marginBottom: 20 }}>

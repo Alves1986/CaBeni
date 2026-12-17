@@ -243,7 +243,7 @@ export function LoginForm() {
     const formElement = event.currentTarget;
     const form = new FormData(formElement);
     try {
-      await postJson("/api/auth/login", { password: form.get("password") });
+      await postJson("/api/auth/login", { user: form.get("user"), password: form.get("password") });
       router.push("/admin");
       router.refresh();
     } catch (err) {
@@ -252,8 +252,11 @@ export function LoginForm() {
   }
   return (
     <form className="form card" onSubmit={submit} style={{ maxWidth: 460 }}>
-      <label className="field"><span>Senha do painel</span>
-        <input name="password" type="password" required autoFocus />
+      <label className="field"><span>Login</span>
+        <input name="user" type="text" required autoFocus autoComplete="username" />
+      </label>
+      <label className="field"><span>Senha</span>
+        <input name="password" type="password" required autoComplete="current-password" />
       </label>
       {error ? <div className="notice error">{error}</div> : null}
       <button className="button">Entrar</button>

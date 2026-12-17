@@ -1,5 +1,6 @@
 export const env = {
   get databaseUrl() { return process.env.DATABASE_URL ?? ""; },
+  get adminUser() { return process.env.ADMIN_USER ?? "anderson"; },
   get adminPassword() { return process.env.ADMIN_PASSWORD ?? ""; },
   get authSecret() { return process.env.AUTH_SECRET ?? ""; },
   get appUrl() { return (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/$/, ""); },

@@ -7,10 +7,10 @@ export default function LoginPage() {
         <img src="/icon.svg" alt="CaBeni" />
         <div>
           <strong style={{ fontSize: 20 }}>CaBeni</strong>
-          <div className="muted" style={{ fontSize: 14 }}>Painel do canal de achadinhos</div>
+          <div className="muted" style={{ fontSize: 14 }}>Gestão da loja</div>
         </div>
       </div>
-      <h1>Entrar no painel</h1>
+      <h1>Entrar na gestão</h1>
       <LoginForm />
     </main>
   );
