@@ -107,7 +107,7 @@ export function StoreBoard({
       </div>
 
       <div className="radar-sort">
-        <h2 style={{ margin: 0 }}>{visible.length} achados</h2>
+        <h2 style={{ margin: 0 }}>{visible.length} {visible.length === 1 ? "achado" : "achados"}</h2>
         <div className="radar-sort-controls">
           <select value={sort} onChange={(event) => setSort(event.target.value as SortKey)}>
             {Object.entries(SORT_LABELS).map(([value, label]) => (
