@@ -5,7 +5,7 @@ import { env } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "CaBeni — achadinhos garimpados para você",
-  description: "Ofertas selecionadas da Shopee e do Mercado Livre, com curadoria do Anderson.",
+  description: "Ofertas selecionadas do Mercado Livre, Shopee, Amazon e Magalu, com curadoria do Anderson.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -13,7 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR">
       <body>
         <div className="announcement">
-          ✓ Preços conferidos hoje · ✓ Só produto bem avaliado · ✓ Você compra no Mercado Livre/Shopee, sem custo extra
+          ✓ Preços conferidos hoje · ✓ Só produto bem avaliado · ✓ Você compra na loja oficial, sem custo extra
         </div>
         <div className="shell">
           <header className="topbar">

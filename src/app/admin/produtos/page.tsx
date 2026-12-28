@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MARKETPLACE_LABELS } from "@/lib/types";
 import { AdminShell } from "@/components/AdminShell";
 import { OfferActions } from "@/components/ClientActions";
 import { whatsappShareUrl } from "@/components/OfferCard";
@@ -61,7 +62,7 @@ export default async function ProdutosPage({
                   <a href={offer.affiliateUrl} target="_blank" rel="noreferrer">{offer.title}</a>
                   <br />
                   <span className="muted" style={{ fontSize: 12 }}>
-                    {offer.marketplace === "shopee" ? "Shopee" : "Mercado Livre"}
+                    {MARKETPLACE_LABELS[offer.marketplace]}
                     {offer.rating ? ` · ⭐ ${offer.rating.toLocaleString("pt-BR")}` : ""}
                   </span>
                 </td>

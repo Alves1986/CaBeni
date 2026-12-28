@@ -64,7 +64,7 @@ export default async function HomePage() {
           <h1>{offers.length} ofertas que vendem bem, pelo menor preço.</h1>
           <p className="lead">
             Só entra produto com desconto real, avaliação alta e muita venda comprovada.
-            Desconto médio de {avgDiscount}% — você clica e compra no Mercado Livre ou na Shopee.
+            Desconto médio de {avgDiscount}% — você clica e compra na loja oficial (Mercado Livre, Shopee, Amazon ou Magalu).
           </p>
           <div className="actions">
             <Link className="button" href="/loja">Ver todos os achados</Link>

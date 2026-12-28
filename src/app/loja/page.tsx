@@ -20,8 +20,8 @@ export default async function LojaPage({ searchParams }: { searchParams: Promise
       <h1 style={{ marginBottom: 8 }}>{initialCategory !== "todas" ? `${initialCategory} · achados conferidos` : "Só entra o que vende bem."}</h1>
       <p className="lead" style={{ marginBottom: 22 }}>
         Cada produto aqui passou na curadoria: desconto real, avaliação alta de quem
-        comprou e volume de vendas comprovado. Você clica, compra no Mercado Livre
-        ou na Shopee e recebe em casa — sem pagar nada a mais por isso.
+        comprou e volume de vendas comprovado. Você clica, compra na loja oficial
+        (Mercado Livre, Shopee, Amazon ou Magalu) e recebe em casa — sem pagar nada a mais por isso.
       </p>
       <StoreBoard offers={offers} initialCategory={initialCategory} initialQuery={q ?? ""} initialSort={initialSort} />
       <p className="muted" style={{ marginTop: 28, fontSize: 13 }}>

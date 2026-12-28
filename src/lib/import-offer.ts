@@ -1,5 +1,5 @@
 export type ImportedOffer = {
-  marketplace: "mercado-livre" | "shopee";
+  marketplace: "mercado-livre" | "shopee" | "amazon" | "magalu";
   title: string;
   priceCents?: number;
   oldPriceCents?: number;
@@ -16,6 +16,14 @@ const ALLOWED_HOSTS = [
   "www.shopee.com.br",
   "s.shopee.com.br",
   "shope.ee",
+  "amazon.com.br",
+  "www.amazon.com.br",
+  "amzn.to",
+  "a.co",
+  "magazinevoce.com.br",
+  "www.magazinevoce.com.br",
+  "magazineluiza.com.br",
+  "www.magazineluiza.com.br",
 ];
 
 function decodeEntities(text: string): string {
@@ -94,7 +102,11 @@ export function parseOfferHtml(html: string, marketplace: ImportedOffer["marketp
     if (anyPrice) priceCents = brlToCents(anyPrice[1]);
   }
 
-  title = title.replace(/\s+/g, " ").trim();
+  title = title
+    .replace(/\s+/g, " ")
+    .replace(/\s*[:|]\s*Amazon\.com\.br.*$/i, "")
+    .replace(/^Amazon\.com\.br\s*[:|]\s*/i, "")
+    .trim();
   if (!title) throw new Error("Não consegui ler o título dessa página. Confira o link ou preencha na mão.");
 
   return {
@@ -118,7 +130,7 @@ export async function importOfferFromUrl(rawUrl: string): Promise<ImportedOffer>
     throw new Error("Link inválido. Cole o link completo do produto.");
   }
   if (!ALLOWED_HOSTS.some((host) => url.hostname === host || url.hostname.endsWith(`.${host}`))) {
-    throw new Error("Por enquanto puxo oferta de link do Mercado Livre ou da Shopee.");
+    throw new Error("Por enquanto puxo oferta de link do Mercado Livre, Shopee, Amazon ou Magalu.");
   }
 
   const response = await fetch(url.toString(), {
@@ -134,7 +146,14 @@ export async function importOfferFromUrl(rawUrl: string): Promise<ImportedOffer>
     throw new Error(`A loja respondeu ${response.status}. Tente de novo ou preencha na mão.`);
   }
   const finalHost = new URL(response.url).hostname;
-  const marketplace = finalHost.includes("shopee") || url.hostname.includes("shope") ? "shopee" : "mercado-livre";
+  const host = `${finalHost} ${url.hostname}`;
+  const marketplace = host.includes("shopee") || host.includes("shope.ee")
+    ? "shopee"
+    : host.includes("amazon") || host.includes("amzn.to") || host.includes("a.co")
+      ? "amazon"
+      : host.includes("magazinevoce") || host.includes("magazineluiza")
+        ? "magalu"
+        : "mercado-livre";
   const html = await response.text();
   return parseOfferHtml(html, marketplace);
 }

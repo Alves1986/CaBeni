@@ -184,7 +184,7 @@ export function NewOfferForm() {
   return (
     <form className="form card" onSubmit={submit} ref={formRef}>
       <label className="field"><span>Seu link de afiliado</span>
-        <input name="affiliateUrl" type="url" placeholder="Mercado Livre: link meli.la dos Afiliados · Shopee: link de compartilhamento" required />
+        <input name="affiliateUrl" type="url" placeholder="ML: meli.la · Shopee: compartilhamento · Amazon: amzn.to/tag= · Magalu: link da sua loja" required />
       </label>
       <button className="button secondary" type="button" disabled={importing} onClick={importFromLink}>
         {importing ? "Puxando oferta..." : "⬇️ Puxar oferta e preencher tudo"}
@@ -194,6 +194,8 @@ export function NewOfferForm() {
           <select name="marketplace" defaultValue="mercado-livre">
             <option value="mercado-livre">Mercado Livre</option>
             <option value="shopee">Shopee</option>
+            <option value="amazon">Amazon</option>
+            <option value="magalu">Magalu</option>
           </select>
         </label>
         <label className="field"><span>Categoria/nicho</span>
@@ -367,7 +369,7 @@ export function CouponForm() {
       <h2>Novo cupom</h2>
       <div className="form-grid">
         <label className="field"><span>Marketplace</span>
-          <select name="marketplace"><option value="shopee">Shopee</option><option value="mercado-livre">Mercado Livre</option></select></label>
+          <select name="marketplace"><option value="shopee">Shopee</option><option value="mercado-livre">Mercado Livre</option><option value="amazon">Amazon</option><option value="magalu">Magalu</option></select></label>
         <label className="field"><span>Código</span><input name="code" required placeholder="CABENI10" /></label>
         <label className="field"><span>Desconto %</span><input name="discountPercent" inputMode="decimal" placeholder="10" /></label>
         <label className="field"><span>Compra mínima (R$)</span><input name="minPrice" inputMode="decimal" placeholder="49,90" /></label>

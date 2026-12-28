@@ -26,3 +26,28 @@ describe("garantia do link de compartilhamento", () => {
     expect(affiliateLinkError("shopee", "https://shopee.com.br/produto-i.1.2")).toBeUndefined();
   });
 });
+
+describe("affiliateLinkError Amazon e Magalu", () => {
+  it("aceita amzn.to e link com tag= na Amazon", () => {
+    expect(affiliateLinkError("amazon", "https://amzn.to/3abcXYZ")).toBeUndefined();
+    expect(
+      affiliateLinkError("amazon", "https://www.amazon.com.br/dp/B012345678?tag=cabeni-20"),
+    ).toBeUndefined();
+  });
+
+  it("recusa link da Amazon sem etiqueta de associado", () => {
+    expect(affiliateLinkError("amazon", "https://www.amazon.com.br/dp/B012345678")).toContain("SiteStripe");
+  });
+
+  it("aceita link da loja de divulgador Magalu", () => {
+    expect(
+      affiliateLinkError("magalu", "https://www.magazinevoce.com.br/cabeni/produto/123/"),
+    ).toBeUndefined();
+  });
+
+  it("recusa link comum do site da Magalu", () => {
+    expect(
+      affiliateLinkError("magalu", "https://www.magazineluiza.com.br/produto/p/123/"),
+    ).toContain("magazinevoce.com.br");
+  });
+});

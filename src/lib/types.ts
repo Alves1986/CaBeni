@@ -1,4 +1,13 @@
-export type Marketplace = "shopee" | "mercado-livre";
+export type Marketplace = "shopee" | "mercado-livre" | "amazon" | "magalu";
+
+export const MARKETPLACES: Marketplace[] = ["mercado-livre", "shopee", "amazon", "magalu"];
+
+export const MARKETPLACE_LABELS: Record<Marketplace, string> = {
+  "mercado-livre": "Mercado Livre",
+  shopee: "Shopee",
+  amazon: "Amazon",
+  magalu: "Magalu",
+};
 export type OfferStatus = "radar" | "approved" | "scheduled" | "published" | "rejected" | "expired";
 export type ChannelKind = "whatsapp" | "telegram";
 

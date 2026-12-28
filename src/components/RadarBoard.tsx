@@ -133,6 +133,8 @@ export function RadarBoard({ offers }: { offers: Offer[] }) {
           ["todos", "Todos"],
           ["shopee", "Shopee"],
           ["mercado-livre", "Mercado Livre"],
+          ["amazon", "Amazon"],
+          ["magalu", "Magalu"],
         ].map(([value, label]) => (
           <button
             key={value}

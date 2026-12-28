@@ -10,7 +10,7 @@ const money = z.union([z.string(), z.number()]).transform((value) => {
 });
 
 const schema = z.object({
-  marketplace: z.enum(["shopee", "mercado-livre"]),
+  marketplace: z.enum(["shopee", "mercado-livre", "amazon", "magalu"]),
   title: z.string().min(3),
   affiliateUrl: z.string().url(),
   price: money.refine((value) => value > 0, "Preço inválido"),

@@ -1,4 +1,5 @@
 import { AdminShell } from "@/components/AdminShell";
+import { MARKETPLACE_LABELS } from "@/lib/types";
 import { CouponForm, DeleteCouponButton } from "@/components/ClientActions";
 import { formatBRL } from "@/lib/offer-utils";
 import { listCoupons } from "@/lib/repository";
@@ -22,7 +23,7 @@ export default async function CouponsPage() {
             {coupons.map((coupon) => (
               <tr key={coupon.id}>
                 <td><strong>{coupon.code}</strong><div className="muted">{coupon.description}</div></td>
-                <td>{coupon.marketplace === "shopee" ? "Shopee" : "Mercado Livre"}</td>
+                <td>{MARKETPLACE_LABELS[coupon.marketplace]}</td>
                 <td>
                   {coupon.discountPercent ? `${coupon.discountPercent}% OFF` : ""}
                   {coupon.minPriceCents ? ` acima de ${formatBRL(coupon.minPriceCents)}` : ""}

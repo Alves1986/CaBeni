@@ -1,5 +1,5 @@
 import { discountPercent, formatBRL } from "@/lib/offer-utils";
-import type { Offer } from "@/lib/types";
+import { MARKETPLACE_LABELS, type Offer } from "@/lib/types";
 
 export function formatSales(count?: number): string | undefined {
   if (!count) return undefined;
@@ -42,7 +42,7 @@ export function OfferCard({ offer, admin = false }: { offer: Offer; admin?: bool
         {offer.imageUrl ? <img src={offer.imageUrl} alt="" /> : <span>🛍️</span>}
         {discount > 0 ? <span className="offer-badge discount">-{discount}%</span> : null}
         <span className="offer-badge marketplace">
-          {offer.marketplace === "shopee" ? "Shopee" : "Mercado Livre"}
+          {MARKETPLACE_LABELS[offer.marketplace]}
         </span>
       </div>
       <span className="offer-category">{offer.category}</span>

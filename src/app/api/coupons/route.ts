@@ -9,7 +9,7 @@ const money = z.union([z.literal(""), z.string(), z.number()]).transform((value)
 });
 
 const schema = z.object({
-  marketplace: z.enum(["shopee", "mercado-livre"]),
+  marketplace: z.enum(["shopee", "mercado-livre", "amazon", "magalu"]),
   code: z.string().min(2),
   description: z.string().default(""),
   discountPercent: z.union([z.literal(""), z.coerce.number().min(0).max(100)]).optional(),
