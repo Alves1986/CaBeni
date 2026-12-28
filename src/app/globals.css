@@ -434,3 +434,82 @@ h3 { font-size: 17px; line-height: 1.3; }
   min-height: 44px; display: flex; align-items: center; justify-content: center;
 }
 .button.whatsapp-share:hover { background: #0e733c; }
+
+/* Regra de cores 60/30/10 (28/12/2026): 60% creme claro, 30% tinta, 10% laranja */
+:root {
+  --bg: #faf5ea;          /* 60% primária: fundo creme claro */
+  --surface: #fffdf8;
+  --ink: #211a13;         /* 30% secundária: tinta quente (texto, blocos, abas ativas) */
+  --muted: #6f6255;
+  --brand: #ea580c;       /* 10% destaque: só CTA, desconto e preço */
+  --brand-dark: #c2410c;
+  --line: #e8dcc6;
+  --soft: #f3ead8;
+}
+body { background: var(--bg); color: var(--ink); }
+.announcement { background: var(--ink); color: #faf5ea; }
+.topbar { background: rgba(250, 245, 234, .94); border-bottom: 1px solid var(--line); }
+.logo { color: var(--ink); }
+.logo small { color: var(--muted); }
+.nav a { color: var(--ink); font-weight: 750; }
+.nav a:hover { background: var(--soft); color: var(--ink); }
+.header-search input { background: #fff; border: 1px solid var(--line); }
+.header-search input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(33,26,19,.10); }
+.header-search button { background: var(--ink); color: #faf5ea; }
+.eyebrow {
+  background: transparent; border: 0; padding: 0; color: var(--muted);
+  text-transform: uppercase; letter-spacing: .1em; font-weight: 800;
+}
+h1, h2, h3 { color: var(--ink); }
+h1 .accent { color: var(--brand); }
+.lead, .muted { color: var(--muted); }
+.button { background: var(--brand); color: #fff; box-shadow: none; border-radius: 12px; }
+.button:hover { background: var(--brand-dark); }
+.button.secondary { background: var(--ink); color: #faf5ea; }
+.button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.card, .hero-product, .category-card {
+  background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(33,26,19,.04);
+}
+.offer-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(33,26,19,.09); }
+.offer-image { background: #fff; border: 1px solid var(--line); }
+.offer-badge.discount { background: var(--brand); color: #fff; }
+.offer-badge.marketplace { background: var(--ink); color: #faf5ea; }
+.offer-badge.category { background: var(--soft); color: var(--ink); }
+.badge { background: var(--soft); color: var(--ink); }
+.badge.teal { background: var(--soft); color: var(--ink); }
+.price, .offer-card .price { color: var(--brand-dark); }
+.old-price { color: var(--muted); }
+.offer-saving { color: var(--ink); font-weight: 750; }
+.offer-meta, .offer-category { color: var(--muted); }
+.hero-product-tag { color: var(--brand-dark); }
+.category-card:hover { border-color: var(--ink); }
+.category-card small { color: var(--muted); }
+.filter-label {
+  font-size: 11.5px; font-weight: 900; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--muted); margin-top: 4px;
+}
+.radar-tab {
+  background: transparent; border: 1px solid var(--line); color: var(--ink);
+  border-radius: 999px; padding: 8px 15px; font-weight: 750;
+}
+.radar-tab:hover { border-color: var(--ink); }
+.radar-tab.active { background: var(--ink); border-color: var(--ink); color: #faf5ea; }
+.radar-filters { background: var(--surface); }
+input, select, textarea { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+input:focus, select:focus, textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(33,26,19,.10); }
+input[type="range"] { accent-color: var(--brand); }
+.guarantees span::before { color: var(--brand-dark); }
+.dark-section { background: var(--ink); color: #faf5ea; }
+.dark-section .muted { color: #d8cbb4; }
+.cta-final { background: var(--ink); color: #faf5ea; }
+.cta-final .button { background: var(--brand); color: #fff; }
+.footer { color: var(--muted); border-top: 1px solid var(--line); }
+.score { color: var(--ink); }
+.commission-strip { background: var(--soft); border-color: var(--line); color: var(--ink); }
+.notice { background: var(--soft); border-color: var(--line); color: var(--ink); }
+.success { background: var(--soft); border-color: var(--line); }
+@media (prefers-reduced-motion: reduce) {
+  .offer-card { transition: none; }
+  .offer-card:hover { transform: none; }
+}

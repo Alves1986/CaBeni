@@ -4,16 +4,17 @@ import { listOffers } from "@/lib/repository";
 
 export const dynamic = "force-dynamic";
 
-export default async function LojaPage({ searchParams }: { searchParams: Promise<{ categoria?: string; q?: string; ordenar?: string }> }) {
+export default async function LojaPage({ searchParams }: { searchParams: Promise<{ categoria?: string; plataforma?: string; q?: string; ordenar?: string }> }) {
   const offers = (await listOffers()).filter((offer) =>
     ["approved", "scheduled", "published"].includes(offer.status),
   );
-  const { categoria, q, ordenar } = await searchParams;
+  const { categoria, plataforma, q, ordenar } = await searchParams;
   const sortKeys = ["score", "sales", "discount", "priceAsc", "priceDesc", "rating"] as const;
   const initialSort = sortKeys.includes(ordenar as typeof sortKeys[number])
     ? (ordenar as typeof sortKeys[number])
     : "score";
   const initialCategory = categoria && offers.some((offer) => offer.category === categoria) ? categoria : "todas";
+  const initialPlatform = plataforma && offers.some((offer) => offer.marketplace === plataforma) ? plataforma : "todas";
   return (
     <main className="shell" style={{ paddingTop: 28, paddingBottom: 48 }}>
       <p className="eyebrow">loja CaBeni · achadinhos conferidos</p>
@@ -23,7 +24,7 @@ export default async function LojaPage({ searchParams }: { searchParams: Promise
         comprou e volume de vendas comprovado. Você clica, compra na loja oficial
         (Mercado Livre, Shopee, Amazon ou Magalu) e recebe em casa — sem pagar nada a mais por isso.
       </p>
-      <StoreBoard offers={offers} initialCategory={initialCategory} initialQuery={q ?? ""} initialSort={initialSort} />
+      <StoreBoard offers={offers} initialCategory={initialCategory} initialPlatform={initialPlatform} initialQuery={q ?? ""} initialSort={initialSort} />
       <p className="muted" style={{ marginTop: 28, fontSize: 13 }}>
         Preços conferidos automaticamente e sujeitos a mudança no marketplace.
         Links de afiliado: a loja pode receber comissão sem custo extra para você.{" "}

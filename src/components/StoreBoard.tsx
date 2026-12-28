@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { OfferCard } from "@/components/OfferCard";
 import { discountPercent } from "@/lib/offer-utils";
-import type { Offer } from "@/lib/types";
+import { MARKETPLACE_LABELS, type Marketplace, type Offer } from "@/lib/types";
 
 type SortKey = "score" | "sales" | "discount" | "priceAsc" | "priceDesc" | "rating";
 
@@ -30,15 +30,18 @@ function sortValue(offer: Offer, key: SortKey): number {
 export function StoreBoard({
   offers,
   initialCategory = "todas",
+  initialPlatform = "todas",
   initialQuery = "",
   initialSort = "score",
 }: {
   offers: Offer[];
   initialCategory?: string;
+  initialPlatform?: string;
   initialQuery?: string;
   initialSort?: SortKey;
 }) {
   const [category, setCategory] = useState(initialCategory);
+  const [platform, setPlatform] = useState(initialPlatform);
   const [query, setQuery] = useState(initialQuery);
   const [minDiscount, setMinDiscount] = useState(0);
   const [maxPrice, setMaxPrice] = useState("");
@@ -47,15 +50,22 @@ export function StoreBoard({
   useEffect(() => {
     const params = new URLSearchParams();
     if (category !== "todas") params.set("categoria", category);
+    if (platform !== "todas") params.set("plataforma", platform);
     if (query) params.set("q", query);
     if (sort !== "score") params.set("ordenar", sort);
     const suffix = params.toString();
     window.history.replaceState(null, "", suffix ? `/loja?${suffix}` : "/loja");
-  }, [category, query, sort]);
+  }, [category, platform, query, sort]);
 
   const categories = useMemo(() => {
     const counts = new Map<string, number>();
     for (const offer of offers) counts.set(offer.category, (counts.get(offer.category) ?? 0) + 1);
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  }, [offers]);
+
+  const platforms = useMemo(() => {
+    const counts = new Map<Marketplace, number>();
+    for (const offer of offers) counts.set(offer.marketplace, (counts.get(offer.marketplace) ?? 0) + 1);
     return [...counts.entries()].sort((a, b) => b[1] - a[1]);
   }, [offers]);
 
@@ -64,13 +74,14 @@ export function StoreBoard({
     return offers
       .filter((offer) => {
         if (category !== "todas" && offer.category !== category) return false;
+        if (platform !== "todas" && offer.marketplace !== platform) return false;
         if (query && !offer.title.toLowerCase().includes(query.toLowerCase())) return false;
         if (discountPercent(offer) < minDiscount) return false;
         if (maxCents && offer.priceCents > maxCents) return false;
         return true;
       })
       .sort((a, b) => sortValue(b, sort) - sortValue(a, sort));
-  }, [offers, category, query, minDiscount, maxPrice, sort]);
+  }, [offers, category, platform, query, minDiscount, maxPrice, sort]);
 
   return (
     <div>
@@ -80,6 +91,22 @@ export function StoreBoard({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
+        <div className="filter-label">Plataforma</div>
+        <div className="radar-categories">
+          <button className={`radar-tab${platform === "todas" ? " active" : ""}`} onClick={() => setPlatform("todas")}>
+            Todas ({offers.length})
+          </button>
+          {platforms.map(([name, count]) => (
+            <button
+              key={name}
+              className={`radar-tab${platform === name ? " active" : ""}`}
+              onClick={() => setPlatform(name)}
+            >
+              {MARKETPLACE_LABELS[name]} ({count})
+            </button>
+          ))}
+        </div>
+        <div className="filter-label">Categoria</div>
         <div className="radar-categories">
           <button className={`radar-tab${category === "todas" ? " active" : ""}`} onClick={() => setCategory("todas")}>
             Todas ({offers.length})
