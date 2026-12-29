@@ -4,7 +4,8 @@ import { AdminShell } from "@/components/AdminShell";
 import { OfferActions } from "@/components/ClientActions";
 import { whatsappShareUrl } from "@/components/OfferCard";
 import { formatBRL } from "@/lib/offer-utils";
-import { listClicks, listOffers } from "@/lib/repository";
+import { getSettings, listClicks, listOffers } from "@/lib/repository";
+import { PlatformToggles } from "@/components/PlatformToggles";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ export default async function ProdutosPage({
   searchParams: Promise<{ status?: string }>;
 }) {
   const { status } = await searchParams;
-  const [offers, clicks] = await Promise.all([listOffers(), listClicks()]);
+  const [offers, clicks, settings] = await Promise.all([listOffers(), listClicks(), getSettings()]);
   const clickCount = new Map<string, number>();
   for (const click of clicks) clickCount.set(click.offerId, (clickCount.get(click.offerId) ?? 0) + 1);
   const visible = status ? offers.filter((offer) => offer.status === status) : offers;
@@ -34,6 +35,7 @@ export default async function ProdutosPage({
 
   return (
     <AdminShell title="Produtos da loja">
+      <PlatformToggles hiddenPlatforms={settings.hiddenPlatforms} />
       <div className="radar-tabs">
         <Link className={`radar-tab${!status ? " active" : ""}`} href="/admin/produtos">
           Todos ({offers.length})

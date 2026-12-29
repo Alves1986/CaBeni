@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { StoreBoard } from "@/components/StoreBoard";
-import { listOffers } from "@/lib/repository";
+import { getSettings, listOffers } from "@/lib/repository";
 
 export const dynamic = "force-dynamic";
 
 export default async function LojaPage({ searchParams }: { searchParams: Promise<{ categoria?: string; plataforma?: string; q?: string; ordenar?: string }> }) {
+  const { hiddenPlatforms } = await getSettings();
   const offers = (await listOffers()).filter((offer) =>
-    ["approved", "scheduled", "published"].includes(offer.status),
+    ["approved", "scheduled", "published"].includes(offer.status) &&
+    !hiddenPlatforms.includes(offer.marketplace),
   );
   const { categoria, plataforma, q, ordenar } = await searchParams;
   const sortKeys = ["score", "sales", "discount", "priceAsc", "priceDesc", "rating"] as const;

@@ -95,6 +95,7 @@ export interface AutomationSettings {
   jitterMinutes: number;
   brandOnImage: boolean;
   copyTemplate: string;
+  hiddenPlatforms: Marketplace[];
 }
 
 export const DEFAULT_SETTINGS: AutomationSettings = {
@@ -111,4 +112,5 @@ export const DEFAULT_SETTINGS: AutomationSettings = {
   jitterMinutes: 7,
   brandOnImage: true,
   copyTemplate: "",
+  hiddenPlatforms: [],
 };

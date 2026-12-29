@@ -2,7 +2,7 @@ import Link from "next/link";
 import { OfferCard, formatSales } from "@/components/OfferCard";
 import { env } from "@/lib/env";
 import { discountPercent, formatBRL } from "@/lib/offer-utils";
-import { listOffers } from "@/lib/repository";
+import { getSettings, listOffers } from "@/lib/repository";
 import type { Offer } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -25,8 +25,10 @@ function Shelf({ title, offers, href }: { title: string; offers: Offer[]; href: 
 }
 
 export default async function HomePage() {
+  const { hiddenPlatforms } = await getSettings();
   const offers = (await listOffers()).filter((offer) =>
-    ["approved", "scheduled", "published"].includes(offer.status),
+    ["approved", "scheduled", "published"].includes(offer.status) &&
+    !hiddenPlatforms.includes(offer.marketplace),
   );
   const hero = [...offers].sort((a, b) => b.score - a.score)[0];
   const used = new Set<string>(hero ? [hero.id] : []);

@@ -17,6 +17,7 @@ const schema = z.object({
   jitterMinutes: z.number().int().min(0).max(120),
   brandOnImage: z.boolean(),
   copyTemplate: z.string().max(2000),
+  hiddenPlatforms: z.array(z.enum(["shopee", "mercado-livre", "amazon", "magalu"])).max(4).optional(),
 });
 
 export async function GET() {
@@ -28,6 +29,6 @@ export async function POST(request: Request) {
   if (!(await isAdmin())) return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Configuração inválida" }, { status: 400 });
-  await saveSettings(parsed.data);
+  await saveSettings({ ...(await getSettings()), ...parsed.data });
   return NextResponse.json({ ok: true });
 }
