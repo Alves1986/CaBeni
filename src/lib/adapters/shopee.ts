@@ -55,7 +55,7 @@ function toCents(value: string | number | undefined): number {
 export async function searchShopeeOffers(keyword: string, limit = 20): Promise<NewOfferInput[]> {
   // A Open API da Shopee não aceita variables do GraphQL: argumentos vão
   // inline na query (com variables ela responde erro 10000 System Error).
-  const query = `{ productOfferV2(keyword: ${JSON.stringify(keyword)}, sortType: 1, page: 1, limit: ${limit}) { nodes { itemId shopId productName imageUrl priceMin priceMax priceDiscountRate commissionRate sales ratingStar offerLink productLink } pageInfo { page limit hasNextPage } } }`;
+  const query = `{ productOfferV2(keyword: ${JSON.stringify(keyword)}, sortType: 2, page: 1, limit: ${Math.min(limit, 10)}) { nodes { itemId shopId productName imageUrl priceMin priceMax priceDiscountRate commissionRate sales ratingStar offerLink productLink } pageInfo { page limit hasNextPage } } }`;
   const data = await graphql<{ productOfferV2: { nodes: ProductOfferNode[] } }>(query, {});
   return (data.productOfferV2.nodes ?? [])
     .filter((node) => node.productName && (node.offerLink || node.productLink))
