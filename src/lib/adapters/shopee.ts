@@ -39,6 +39,8 @@ interface ProductOfferNode {
   priceMax?: string | number;
   priceDiscountRate?: string | number;
   commissionRate?: string | number;
+  sales?: string | number;
+  ratingStar?: string | number;
   offerLink?: string;
   productLink?: string;
 }
@@ -49,19 +51,10 @@ function toCents(value: string | number | undefined): number {
 }
 
 export async function searchShopeeOffers(keyword: string, limit = 20): Promise<NewOfferInput[]> {
-  const query = `
-    query ProductOffers($keyword: String, $page: Int, $limit: Int) {
-      productOfferV2(keyword: $keyword, page: $page, limit: $limit) {
-        nodes {
-          itemId shopId productName imageUrl priceMin priceMax
-          priceDiscountRate commissionRate offerLink productLink
-        }
-        pageInfo { page limit hasNextPage }
-      }
-    }`;
-  const data = await graphql<{ productOfferV2: { nodes: ProductOfferNode[] } }>(query, {
-    keyword, page: 1, limit,
-  });
+  // A Open API da Shopee não aceita variables do GraphQL: argumentos vão
+  // inline na query (com variables ela responde erro 10000 System Error).
+  const query = `query { productOfferV2(keyword: ${JSON.stringify(keyword)}, sortType: 1, page: 1, limit: ${limit}) { nodes { itemId shopId productName imageUrl priceMin priceMax priceDiscountRate commissionRate sales ratingStar offerLink productLink } pageInfo { page limit hasNextPage } } }`;
+  const data = await graphql<{ productOfferV2: { nodes: ProductOfferNode[] } }>(query, {});
   return (data.productOfferV2.nodes ?? [])
     .filter((node) => node.productName && (node.offerLink || node.productLink))
     .map((node) => {
@@ -78,6 +71,8 @@ export async function searchShopeeOffers(keyword: string, limit = 20): Promise<N
         priceCents,
         oldPriceCents,
         commissionRate: Number(node.commissionRate ?? 0) || undefined,
+        rating: Number(node.ratingStar ?? 0) || undefined,
+        salesCount: Number(node.sales ?? 0) || undefined,
         category: keyword,
         affiliateUrl: node.offerLink ?? node.productLink!,
         source: "radar" as const,
@@ -87,12 +82,7 @@ export async function searchShopeeOffers(keyword: string, limit = 20): Promise<N
 
 export async function generateShopeeShortLink(originUrl: string, subIds: string[]): Promise<string> {
   const cleanSubIds = subIds.map((id) => id.replace(/[^a-zA-Z0-9]/g, "")).filter(Boolean).slice(0, 5);
-  const query = `
-    mutation GenerateShortLink($originUrl: String!, $subIds: [String]) {
-      generateShortLink(input: { originUrl: $originUrl, subIds: $subIds }) { shortLink }
-    }`;
-  const data = await graphql<{ generateShortLink: { shortLink: string } }>(query, {
-    originUrl, subIds: cleanSubIds,
-  });
+  const query = `mutation { generateShortLink(input: { originUrl: ${JSON.stringify(originUrl)}, subIds: ${JSON.stringify(cleanSubIds)} }) { shortLink } }`;
+  const data = await graphql<{ generateShortLink: { shortLink: string } }>(query, {});
   return data.generateShortLink.shortLink;
 }
