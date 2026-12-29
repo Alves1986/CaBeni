@@ -6,8 +6,8 @@ export const env = {
   get appUrl() { return (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").replace(/\/$/, ""); },
   get isProduction() { return process.env.NODE_ENV === "production"; },
   get demoMode() { return !process.env.DATABASE_URL; },
-  get shopeeAppId() { return process.env.SHOPEE_AFFILIATE_APP_ID ?? ""; },
-  get shopeeAppSecret() { return process.env.SHOPEE_AFFILIATE_APP_SECRET ?? ""; },
+  get shopeeAppId() { return (process.env.SHOPEE_AFFILIATE_APP_ID ?? "").trim(); },
+  get shopeeAppSecret() { return (process.env.SHOPEE_AFFILIATE_APP_SECRET ?? "").trim(); },
   get shopeeKeywords() {
     return (process.env.SHOPEE_RADAR_KEYWORDS ?? "casa,cozinha,beleza,tech")
       .split(",").map((k) => k.trim()).filter(Boolean);
