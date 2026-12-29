@@ -47,6 +47,13 @@ interface ProductOfferNode {
   productLink?: string;
 }
 
+// A Shopee manda a taxa como fração (0.13 = 13%); o CaBeni guarda em %.
+function normalizeCommissionRate(value: string | number | undefined): number | undefined {
+  const rate = Number(value ?? 0);
+  if (!rate) return undefined;
+  return rate <= 1 ? rate * 100 : rate;
+}
+
 function toCents(value: string | number | undefined): number {
   const number = Number(value ?? 0);
   return Number.isFinite(number) ? Math.round(number * 100) : 0;
@@ -87,7 +94,7 @@ export async function searchShopeeOffers(keyword: string, limit = 20): Promise<N
         imageUrl: node.imageUrl,
         priceCents,
         oldPriceCents,
-        commissionRate: Number(node.commissionRate ?? 0) || undefined,
+        commissionRate: normalizeCommissionRate(node.commissionRate),
         rating: Number(node.ratingStar ?? 0) || undefined,
         salesCount: Number(node.sales ?? 0) || undefined,
         category: keyword,

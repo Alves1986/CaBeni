@@ -6,9 +6,10 @@ import { OfferCard, whatsappShareUrl } from "@/components/OfferCard";
 import { discountPercent } from "@/lib/offer-utils";
 import type { Offer } from "@/lib/types";
 
-type SortKey = "recent" | "sales" | "discount" | "priceAsc" | "priceDesc" | "commission" | "rating";
+type SortKey = "score" | "recent" | "sales" | "discount" | "priceAsc" | "priceDesc" | "commission" | "rating";
 
 const SORT_LABELS: Record<SortKey, string> = {
+  score: "Melhor nota",
   recent: "Mais recentes",
   sales: "Mais vendidos",
   discount: "Maior desconto",
@@ -20,6 +21,7 @@ const SORT_LABELS: Record<SortKey, string> = {
 
 function sortValue(offer: Offer, key: SortKey): number {
   switch (key) {
+    case "score": return offer.score;
     case "sales": return offer.salesCount ?? 0;
     case "discount": return discountPercent(offer);
     case "priceAsc": return -offer.priceCents;
@@ -99,7 +101,7 @@ export function RadarBoard({ offers }: { offers: Offer[] }) {
   const [minDiscount, setMinDiscount] = useState(0);
   const [maxPrice, setMaxPrice] = useState("");
   const [onlyCoupon, setOnlyCoupon] = useState(false);
-  const [sort1, setSort1] = useState<SortKey>("discount");
+  const [sort1, setSort1] = useState<SortKey>("score");
   const [sort2, setSort2] = useState<SortKey | "">("");
 
   const categories = useMemo(() => {
