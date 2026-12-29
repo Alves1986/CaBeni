@@ -60,7 +60,7 @@ export function OfferCard({ offer, admin = false }: { offer: Offer; admin?: bool
       {offer.oldPriceCents && offer.oldPriceCents > offer.priceCents ? (
         <span className="offer-saving">economia de {formatBRL(offer.oldPriceCents - offer.priceCents)}</span>
       ) : null}
-      {commissionCents ? (
+      {admin && commissionCents ? (
         <div className="commission-strip">
           <span>COMISSÃO</span>
           <strong>{formatBRL(commissionCents)}</strong>
